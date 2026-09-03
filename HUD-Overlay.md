@@ -4,7 +4,7 @@ HUD Overlay 是獨立於主 Dashboard 的透明賽車儀表視窗。它使用遊
 
 ## 啟動方式
 
-1. 先依 [[Getting-Started|Get Started]] 完成 Data Out 與 telemetry 連線。
+1. 先依 [[Get Started|Getting-Started]] 完成 Data Out 與 telemetry 連線。
 2. 開啟 `HUD Overlay` 分頁。
 3. 在 `General` 選擇 HUD style，確認 master switch 已開啟。
 4. 調整 HUD scale、glow、custom color 與要顯示的元素。
@@ -90,7 +90,7 @@ hud_overlay/
 - 減少不需要的共用 telemetry cards。
 - 調整 Live Map、四角卡片與圖表的 scale/opacity。
 - 若使用 uncapped 或高刷新率，先用穩定的遊戲幀率進行比較。
-- 若是資料停止更新而不是單純畫面卡頓，請先看 [[Troubleshooting|排錯]]。
+- 若是資料停止更新而不是單純畫面卡頓，請先看 [[排錯|Troubleshooting]]。
 
 ## English
 

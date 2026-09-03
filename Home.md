@@ -9,10 +9,10 @@ FH6-HorizonTuner 是《極限競速：地平線 6》的即時遙測分析、車�
 
 ## 從這裡開始
 
-- [[Onboarding|Onboarding：先了解工具與使用路徑]]
-- [[Getting-Started|Get Started：下載、設定與第一次啟動]]
-- [[Telemetry-Dashboard|即時遙測 Dashboard]]
-- [[Troubleshooting|Telemetry、啟動與連線排錯]]
+- [[Onboarding：先了解工具與使用路徑|Onboarding]]
+- [[Get Started：下載、設定與第一次啟動|Getting-Started]]
+- [[即時遙測 Dashboard|Telemetry-Dashboard]]
+- [[Telemetry、啟動與連線排錯|Troubleshooting]]
 
 ## 功能導覽
 
@@ -29,11 +29,11 @@ FH6-HorizonTuner 是《極限競速：地平線 6》的即時遙測分析、車�
 
 ## 建議閱讀順序
 
-1. 新使用者：[[Onboarding|Onboarding]] → [[Getting-Started|Get Started]] → [[Telemetry-Dashboard|遙測 Dashboard]]。
-2. 想調校車輛：先完成 [[Car-Parameters|車輛參數]]，再閱讀 [[Tuning-Workbench|調校工作台]]。
-3. 想使用 HUD：閱讀 [[HUD-Overlay|HUD Overlay]]，再依需要建立自訂 HUD package。
-4. 想分析跑圈：先開啟錄製，再閱讀 [[Post-Race-Analysis|賽後分析與 MoTeC]]。
-5. 想接 AI 工具：閱讀 [[MCP-Integration|MCP 整合]]。
+1. 新使用者：[[Onboarding|Onboarding]] → [[Get Started|Getting-Started]] → [[遙測 Dashboard|Telemetry-Dashboard]]。
+2. 想調校車輛：先完成 [[車輛參數|Car-Parameters]]，再閱讀 [[調校工作台|Tuning-Workbench]]。
+3. 想使用 HUD：閱讀 [[HUD Overlay|HUD-Overlay]]，再依需要建立自訂 HUD package。
+4. 想分析跑圈：先開啟錄製，再閱讀 [[賽後分析與 MoTeC|Post-Race-Analysis]]。
+5. 想接 AI 工具：閱讀 [[MCP 整合|MCP-Integration]]。
 
 ## 重要限制
 
@@ -45,11 +45,11 @@ FH6-HorizonTuner 是《極限競速：地平線 6》的即時遙測分析、車�
 
 ## English
 
-FH6-HorizonTuner is a Forza Horizon 6 telemetry dashboard, tuning workbench, racing HUD overlay, drag-test recorder, and post-race analysis tool. Start with [[Onboarding|Onboarding]] and [[Getting-Started|Get Started]]. The Wiki is user-facing documentation; implementation details remain in the repository.
+FH6-HorizonTuner is a Forza Horizon 6 telemetry dashboard, tuning workbench, racing HUD overlay, drag-test recorder, and post-race analysis tool. Start with [[Onboarding|Onboarding]] and [[Get Started|Getting-Started]]. The Wiki is user-facing documentation; implementation details remain in the repository.
 
 ## 日本語
 
-FH6-HorizonTuner は Forza Horizon 6 向けのテレメトリーダッシュボード、チューニングワークベンチ、レーシング HUD、ドラッグテスト、走行後分析ツールです。まず [[Onboarding|Onboarding]] と [[Getting-Started|Get Started]] を確認してください。実装の詳細は GitHub Repository を参照してください。
+FH6-HorizonTuner は Forza Horizon 6 向けのテレメトリーダッシュボード、チューニングワークベンチ、レーシング HUD、ドラッグテスト、走行後分析ツールです。まず [[Onboarding|Onboarding]] と [[Get Started|Getting-Started]] を確認してください。実装の詳細は GitHub Repository を参照してください。
 
 ## 其他入口
 

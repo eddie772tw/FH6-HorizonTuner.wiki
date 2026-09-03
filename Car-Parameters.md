@@ -42,7 +42,7 @@ Dashboard 會在有可用 PI 時優先顯示 PI 對應的車輛等級，並在�
 
 - 修改後請使用頁面提供的儲存操作。
 - 確認資料單位與 Settings 一致。
-- 回到 [[Tuning-Workbench|Tuning Workbench]] 後，重新檢查 Step 1–4 的結果。
+- 回到 [[Tuning Workbench|Tuning-Workbench]] 後，重新檢查 Step 1–4 的結果。
 - 若一台車有多個改裝版本，應以明確名稱或 preset 區分，不要覆蓋仍要比較的資料。
 
 ## English

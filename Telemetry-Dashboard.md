@@ -19,11 +19,11 @@ Live Dashboard 會依目前資料提供以下資訊：
 
 ## 如何確認資料正常
 
-1. 先完成 [[Getting-Started|Get Started]] 的遊戲 Data Out 設定。
+1. 先完成 [[Get Started|Getting-Started]] 的遊戲 Data Out 設定。
 2. 打開 Dashboard 的 `Live` 子頁。
 3. 在遊戲中行駛或改變油門，確認速度/RPM/踏板值會變化。
 4. 確認四輪資料不是全部長時間維持 `0` 或 `unknown`。
-5. 若 Navigation 顯示 Data Out disconnected，先看 [[Troubleshooting|排錯]]。
+5. 若 Navigation 顯示 Data Out disconnected，先看 [[排錯|Troubleshooting]]。
 
 應用程式的 onboarding health guide 會協助辨識「尚未開啟 Data Out」、「backend 尚未 ready」與「已收到遙測」等狀態。
 

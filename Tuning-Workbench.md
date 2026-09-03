@@ -4,7 +4,7 @@ Full 版本的 Tuning Workbench 將車輛資料、賽事目標與 telemetry 觀�
 
 ## 開始前
 
-先完成 [[Car-Parameters|Car Parameters]]：
+先完成 [[Car Parameters|Car-Parameters]]：
 
 - 車重與前後配重。
 - 驅動形式：FWD、RWD 或 AWD。

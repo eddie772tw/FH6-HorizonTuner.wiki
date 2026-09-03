@@ -55,7 +55,7 @@ Release Build 會把內嵌的 Python backend 解壓到版本化 temporary sideca
 2. 開啟 Telemetry Dashboard。
 3. 確認 Navigation 的 Data Out health 不再顯示 disconnected。
 4. 在遊戲中行駛，確認速度、RPM、檔位或踏板資料會變化。
-5. 若只看到靜態畫面，依 [[Troubleshooting|Telemetry 排錯]] 的順序檢查，不要重複開啟多個 backend。
+5. 若只看到靜態畫面，依 [[Telemetry 排錯|Troubleshooting]] 的順序檢查，不要重複開啟多個 backend。
 
 開發模式的預設通道為：
 
@@ -88,9 +88,9 @@ Lite 與 Full 共用 telemetry/backend 生命週期和 HUD 能力，適合只需
 1. 在 Settings 選擇語言與一般單位系統。
 2. 確認 Telemetry Port 為 `8000`。
 3. 先不要開啟 telemetry forwarding，除非確實要把 raw packet 傳給 SimHub 或其他工具。
-4. 若要使用 Full 的調校流程，先建立或確認 [[Car-Parameters|車輛參數]]。
-5. 若只想看 HUD，先使用內建樣式，再調整 [[HUD-Overlay|HUD Overlay]] 的尺度與元素。
-6. 若要記錄跑圈，確認 Race Recording 已在 Settings 開啟，再閱讀 [[Post-Race-Analysis|賽後分析]]。
+4. 若要使用 Full 的調校流程，先建立或確認 [[車輛參數|Car-Parameters]]。
+5. 若只想看 HUD，先使用內建樣式，再調整 [[HUD Overlay|HUD-Overlay]] 的尺度與元素。
+6. 若要記錄跑圈，確認 Race Recording 已在 Settings 開啟，再閱讀 [[賽後分析|Post-Race-Analysis]]。
 
 ## 7. 第一次遇到問題的處理順序
 

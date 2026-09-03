@@ -1,6 +1,6 @@
 # Onboarding：先了解工具與使用路徑
 
-本頁先回答「FH6-HorizonTuner 是什麼、我應該從哪裡開始、使用前需要準備什麼」。具體按鈕與設定值請接著閱讀 [[Getting-Started|Get Started]]。
+本頁先回答「FH6-HorizonTuner 是什麼、我應該從哪裡開始、使用前需要準備什麼」。具體按鈕與設定值請接著閱讀 [[Get Started|Getting-Started]]。
 
 ## 這個工具解決什麼問題？
 
@@ -63,7 +63,7 @@ FH6-HorizonTuner backend
 - HUD Overlay 可以啟動且能看到數值更新。
 - Settings 的實際 backend port 與你要使用的 MCP URL 一致。
 
-如果這些條件沒有達成，先看 [[Troubleshooting|排錯頁]]，不要先修改 tuning 公式或匯入資料。
+如果這些條件沒有達成，先看 [[排錯頁|Troubleshooting]]，不要先修改 tuning 公式或匯入資料。
 
 ## 資料與隱私提醒
 
@@ -73,8 +73,8 @@ FH6-HorizonTuner backend
 
 ## English
 
-FH6-HorizonTuner reads Forza Data Out UDP telemetry and provides dashboards, a five-step tuning workflow, HUD overlays, drag testing, session analysis, MoTeC integration, and a localhost read-only MCP server. Use Full for the complete workflow; Lite contains Dashboard, HUD Overlay, and Settings. Begin with [[Getting-Started|Get Started]].
+FH6-HorizonTuner reads Forza Data Out UDP telemetry and provides dashboards, a five-step tuning workflow, HUD overlays, drag testing, session analysis, MoTeC integration, and a localhost read-only MCP server. Use Full for the complete workflow; Lite contains Dashboard, HUD Overlay, and Settings. Begin with [[Get Started|Getting-Started]].
 
 ## 日本語
 
-FH6-HorizonTuner は Forza の Data Out UDP テレメトリーを読み取り、ダッシュボード、5 段階チューニング、HUD、ドラッグテスト、走行分析、MoTeC 連携、ローカル read-only MCP を提供します。すべての機能を使う場合は Full 版を選び、まず [[Getting-Started|Get Started]] を確認してください。
+FH6-HorizonTuner は Forza の Data Out UDP テレメトリーを読み取り、ダッシュボード、5 段階チューニング、HUD、ドラッグテスト、走行分析、MoTeC 連携、ローカル read-only MCP を提供します。すべての機能を使う場合は Full 版を選び、まず [[Get Started|Getting-Started]] を確認してください。

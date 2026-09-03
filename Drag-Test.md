@@ -16,7 +16,7 @@ Drag Test 是 Full 版本提供的直線加速測試頁，用來比較車輛與�
 
 ## 建議測試流程
 
-1. 在 [[Car-Parameters|Car Parameters]] 確認車重、驅動形式、輪胎與齒比資料。
+1. 在 [[Car Parameters|Car-Parameters]] 確認車重、驅動形式、輪胎與齒比資料。
 2. 選擇固定起步方式、換檔策略、路面與輔助設定。
 3. 確認 telemetry 已連線，避免在沒有 UDP 資料時把空結果當成慢速結果。
 4. 在 Drag Test 頁準備測試。
@@ -38,7 +38,7 @@ Drag Test 是 Full 版本提供的直線加速測試頁，用來比較車輛與�
 
 ## 與 Tuning 的關係
 
-Drag Test 可以作為 [[Tuning-Workbench|Tuning Workbench]] 的 Drag profile 驗證資料，但單次最佳成績不代表整體調校較好。應同時考慮起步、換檔、最高速、彎道或實際比賽路線的需求。
+Drag Test 可以作為 [[Tuning Workbench|Tuning-Workbench]] 的 Drag profile 驗證資料，但單次最佳成績不代表整體調校較好。應同時考慮起步、換檔、最高速、彎道或實際比賽路線的需求。
 
 ## English
 

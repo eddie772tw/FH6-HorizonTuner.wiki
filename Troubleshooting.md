@@ -39,7 +39,7 @@
 - Client 設定必須是 Streamable HTTP `/mcp`，不要另開一個 Python MCP server。
 - `connection refused` 通常表示程式未執行、backend 未 ready、MCP 未開啟或 port 已改變。
 
-完整 tool/resource 與安全邊界見 [[MCP-Integration|MCP Integration]]。
+完整 tool/resource 與安全邊界見 [[MCP Integration|MCP-Integration]]。
 
 ## Recording、分析與匯出
 

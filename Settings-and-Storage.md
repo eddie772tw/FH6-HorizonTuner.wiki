@@ -38,7 +38,7 @@ Wiki 以中文為主；應用程式則可從 Settings → Language 切換。若�
 ## Recording
 
 - `Dyno Recording`：在全油門加速期間收集/更新引擎輸出曲線。
-- `Race Recording`：在競賽或行駛期間記錄懸吊、抓地與其他 Session 資料，供 [[Post-Race-Analysis|賽後分析]] 使用。
+- `Race Recording`：在競賽或行駛期間記錄懸吊、抓地與其他 Session 資料，供 [[賽後分析|Post-Race-Analysis]] 使用。
 
 若要做 tuning capture，請使用 Developer Tuning View 的 capture 工具與完整 metadata；不要把普通 race session 當成 calibration evidence。
 
@@ -64,7 +64,7 @@ MCP 設定卡可以：
 - 顯示目前 MCP endpoint。
 - 複製 endpoint URL。
 
-完整設定見 [[MCP-Integration|MCP Integration]]。若 Release Build 使用 dynamic port，請以設定卡顯示的 URL 為準。
+完整設定見 [[MCP Integration|MCP-Integration]]。若 Release Build 使用 dynamic port，請以設定卡顯示的 URL 為準。
 
 ## Updates
 
