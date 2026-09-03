@@ -31,7 +31,7 @@ FH6-HorizonTuner 是《極限競速：地平線 6》的即時遙測分析、車�
 
 1. 新使用者：[[Onboarding|Onboarding]] → [[Get Started|Getting-Started]] → [[遙測 Dashboard|Telemetry-Dashboard]]。
 2. 想調校車輛：先完成 [[車輛參數|Car-Parameters]]，再閱讀 [[調校工作台|Tuning-Workbench]]。
-3. 想使用 HUD：閱讀 [[HUD Overlay|HUD-Overlay]]，再依需要建立自訂 HUD package。
+3. 想使用 HUD：閱讀 [[HUD Overlay|HUD-Overlay]]；要開發或維護則接著看 [[HUD 樣式參考|HUD-Style-Reference]]、[[HUD Shared Core|HUD-Shared-Core]] 與 [[HUD Telemetry Cards|HUD-Telemetry-Cards]]。
 4. 想分析跑圈：先開啟錄製，再閱讀 [[賽後分析與 MoTeC|Post-Race-Analysis]]。
 5. 想接 AI 工具：閱讀 [[MCP 整合|MCP-Integration]]。
 

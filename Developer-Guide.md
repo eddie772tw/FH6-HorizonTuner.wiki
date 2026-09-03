@@ -53,7 +53,7 @@ hud_overlay/my-hud/
   assets/
 ```
 
-建議提供 `author.json`，並使用既有 shared telemetry contract。不要把 `shared`、`assets`、`telemetry`、`common`、`fonts`、`css` 或 `js` 當作 style ID。完整 API、事件與視覺規範請以 source 中的 `hud_overlay/HUD_DEVELOPMENT_GUIDE.md` 為準。
+建議提供 `author.json`，並使用既有 shared telemetry contract。不要把 `shared`、`assets`、`telemetry`、`common`、`fonts`、`css` 或 `js` 當作 style ID。HUD 的細節請依序閱讀 [[HUD 開發指引|HUD-Overlay-Development]]、[[HUD Shared Core|HUD-Shared-Core]]、[[HUD Telemetry Cards|HUD-Telemetry-Cards]] 與 [[HUD 樣式參考|HUD-Style-Reference]]；需要逐行對照時再看 source 中的 `hud_overlay/HUD_DEVELOPMENT_GUIDE.md`。
 
 ## 文件維護原則
 
@@ -62,6 +62,7 @@ hud_overlay/my-hud/
 - calibration priors、community evidence 與 in-game capture 必須標示信心層級；未驗證資料不可寫成確定的遊戲常數。
 - Wiki 頁面使用 GitHub Wiki 原生頁面連結；新增/改名頁面後要同步檢查 `_Sidebar.md` 與所有反向連結。
 - 中文是主要說明語言；English 與日本語摘要至少應保留安裝、核心功能與限制，避免不同語系形成互相矛盾的承諾。
+- HUD 文件採「總覽 → 開發指引 → Shared Core / Telemetry Cards → Style Reference」分層；共用契約變更時要同步檢查下游樣式與這四頁。
 
 ## Wiki 的 Git 工作流
 

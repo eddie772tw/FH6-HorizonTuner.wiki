@@ -2,6 +2,15 @@
 
 HUD Overlay 是獨立於主 Dashboard 的透明賽車儀表視窗。它使用遊戲 Data Out 遙測，不需要注入遊戲或讀取遊戲記憶體；Full 與 Lite 都能使用 HUD。
 
+## HUD 專區導覽
+
+這一頁是使用者總覽；若要維護或開發 HUD，請依下列分工閱讀：
+
+- [[HUD 樣式參考|HUD-Style-Reference]]：逐一說明 10 個內建樣式的畫面功能、渲染實作、適用情境與額外設定。
+- [[HUD 開發指引|HUD-Overlay-Development]]：從建立 package、註冊 `HUDCore`、接線、測試到發布的開發流程。
+- [[HUD Shared Core|HUD-Shared-Core]]：UDP/WebSocket、canonical telemetry、frame pacing、BroadcastChannel、iframe message 與生命週期。
+- [[HUD Telemetry Cards|HUD-Telemetry-Cards]]：共用 G-Force、四角輪胎/懸吊、踏板、動力/扭力與 Live Map 卡片的資料和版面契約。
+
 ## 啟動方式
 
 1. 先依 [[Get Started|Getting-Started]] 完成 Data Out 與 telemetry 連線。
@@ -82,7 +91,7 @@ hud_overlay/
 
 以下名稱是保留的 helper directory，不會被列為可選 HUD package：`shared`、`assets`、`telemetry`、`common`、`fonts`、`css`、`js`。
 
-自訂 HUD 的完整開發契約請看 Repository 的 `hud_overlay/HUD_DEVELOPMENT_GUIDE.md`；Wiki 只提供使用者部署方式。
+自訂 HUD 的完整開發契約可先看 [[HUD 開發指引|HUD-Overlay-Development]]；需要逐行對照實作時，再看 Repository 的 `hud_overlay/HUD_DEVELOPMENT_GUIDE.md`。
 
 ## 畫面卡頓的處理
 
