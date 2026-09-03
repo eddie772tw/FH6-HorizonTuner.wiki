@@ -128,7 +128,7 @@ Live tool 是 point-in-time snapshot；要觀察後續資料，客戶端必須�
 | --- | --- |
 | MCP unavailable | 程式是否 running、backend 是否 ready、MCP 是否 enabled |
 | Connection refused | URL 的 port 是否仍是實際 backend port |
-| 沒有 live telemetry | 先看 [[Telemetry-Dashboard]] 與 [[Troubleshooting]] |
+| 沒有 live telemetry | 先看 [Telemetry Dashboard](Telemetry-Dashboard) 與 [Troubleshooting](Troubleshooting) |
 | 查不到 Session/capture | 先確認已啟用相應錄製並且資料已保存 |
 | 工具可連線但資料為空 | 目前沒有有效資料；不要把空結果理解為零值 |
 

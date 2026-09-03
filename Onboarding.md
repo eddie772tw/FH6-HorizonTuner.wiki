@@ -20,12 +20,12 @@ FH6-HorizonTuner 以遊戲提供的 Data Out UDP telemetry 為資料來源，將
 
 | 你的目的 | 建議路徑 |
 | --- | --- |
-| 只想看速度、RPM、胎溫和 G-Force | 安裝 Full 或 Lite → [[Getting-Started]] → [[Telemetry-Dashboard]] |
-| 想使用透明賽車儀表 | Full 或 Lite → [[HUD-Overlay]] |
-| 想計算齒比、懸吊、胎壓與定位 | Full → [[Car-Parameters]] → [[Tuning-Workbench]] |
-| 想測試直線加速 | Full 或 Lite → [[Drag-Test]] |
-| 想比較跑圈與匯出資料 | Full → [[Post-Race-Analysis]] |
-| 想讓 AI 查詢本機遙測 | 啟用 MCP → [[MCP-Integration]] |
+| 只想看速度、RPM、胎溫和 G-Force | 安裝 Full 或 Lite → [Get Started](Getting-Started) → [Telemetry Dashboard](Telemetry-Dashboard) |
+| 想使用透明賽車儀表 | Full 或 Lite → [HUD Overlay](HUD-Overlay) |
+| 想計算齒比、懸吊、胎壓與定位 | Full → [車輛參數](Car-Parameters) → [調校工作台](Tuning-Workbench) |
+| 想測試直線加速 | Full 或 Lite → [Drag Test](Drag-Test) |
+| 想比較跑圈與匯出資料 | Full → [賽後分析](Post-Race-Analysis) |
+| 想讓 AI 查詢本機遙測 | 啟用 MCP → [MCP 整合](MCP-Integration) |
 
 Lite 版本只提供 Telemetry Dashboard、HUD Overlay 與 Settings；完整調校、車輛參數、Drag Test 與賽後分析請使用 Full 版本。
 
