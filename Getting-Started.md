@@ -32,7 +32,7 @@ Full 與 Lite Installer 是彼此獨立的選項，不需要先安裝另一個�
 2. 建議不要放在需要系統管理員權限的目錄。
 3. 直接執行 Full 或 Lite Portable EXE。
 
-Release Build 會把內嵌的 Python backend 解壓到版本化 temporary sidecar 目錄。使用者的設定、Session、tuning、car parameters、語系與自訂 HUD 會優先放在可執行檔同級的資料目錄；目錄不可寫時才 fallback 到 AppData。
+v1.6.1 Release 已包含 Rust backend Beta，並使用 sidecar；設定、Session、tuning、car parameters、語系與自訂 HUD 儲存在既有使用者資料目錄。PR #443 尚未合併，會補強 Rust backend 並移除剩餘 Python runtime；狀態見 [首頁](Home)。
 
 ## 3. 在遊戲中開啟 Data Out
 
@@ -62,7 +62,7 @@ Release Build 會把內嵌的 Python backend 解壓到版本化 temporary sideca
 | 通道 | 預設值 |
 | --- | --- |
 | Forza Data Out telemetry | UDP `127.0.0.1:8000` |
-| FastAPI REST / WebSocket | `http://127.0.0.1:8001` |
+| REST / WebSocket | `http://127.0.0.1:8001` |
 | Raw telemetry forwarding | UDP `127.0.0.1:5300`（啟用後才使用） |
 
 Release Build 會優先使用 HTTP `8001`；若被占用，會改用可用的動態 port。實際 port 會寫入 `logs/web_port.txt`，也會在 Settings 的 MCP 卡片顯示。
@@ -108,8 +108,8 @@ Lite 與 Full 共用 telemetry/backend 生命週期和 HUD 能力，適合只需
 
 ## English
 
-Download Full or Lite from Releases, enable Forza Data Out, set the game IP to `127.0.0.1` and UDP port to `8000`, then launch the application. Full includes tuning, vehicle parameters, drag testing, and post-race analysis; Lite includes Dashboard, HUD Overlay, and Settings. Development HTTP/WebSocket uses `8001`; Release may use a dynamic port if `8001` is occupied.
+Download Full or Lite from Releases, enable Forza Data Out, set the game IP to `127.0.0.1` and UDP port to `8000`, then launch the application. v1.6.1 includes the Rust backend Beta; PR #443 remains unreleased and hardens the backend while retiring the remaining Python runtime. Full includes tuning, vehicle parameters, drag testing, and post-race analysis; Lite includes Dashboard, HUD Overlay, and Settings. Development HTTP/WebSocket uses `8001`; Release may use a dynamic port if `8001` is occupied.
 
 ## 日本語
 
-Releases から Full または Lite をダウンロードし、ゲームの Data Out を有効にして IP `127.0.0.1`、UDP ポート `8000` を設定します。Full 版にはチューニング、車両パラメータ、ドラッグテスト、走行後分析が含まれ、Lite 版は Dashboard、HUD、Settings を提供します。Release 版の HTTP ポートは `8001` が使用できない場合に動的ポートへ切り替わります。
+Releases から Full または Lite をダウンロードし、ゲームの Data Out を有効にして IP `127.0.0.1`、UDP ポート `8000` を設定します。v1.6.1 には Rust backend Beta が含まれます。PR #443 は未リリースで、backend を補強し残る Python runtime を廃止します。Full 版にはチューニング、車両パラメータ、ドラッグテスト、走行後分析が含まれ、Lite 版は Dashboard、HUD、Settings を提供します。Release 版の HTTP ポートは `8001` が使用できない場合に動的ポートへ切り替わります。

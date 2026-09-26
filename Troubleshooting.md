@@ -36,7 +36,7 @@
 - FH6-HorizonTuner、backend/sidecar 與 MCP Server 必須都已 ready/enabled。
 - 開發模式通常使用 `http://127.0.0.1:8001/mcp`；Release 版可能因 port 占用而使用 dynamic port。
 - 以 Settings MCP card 顯示的 URL 為準，或查看 `logs/web_port.txt`；不要猜測 Release port。
-- Client 設定必須是 Streamable HTTP `/mcp`，不要另開一個 Python MCP server。
+- Client 設定必須是 Streamable HTTP `/mcp`，不要另開第二個 MCP server。
 - `connection refused` 通常表示程式未執行、backend 未 ready、MCP 未開啟或 port 已改變。
 
 完整 tool/resource 與安全邊界見 [[MCP Integration|MCP-Integration]]。

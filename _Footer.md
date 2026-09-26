@@ -1,1 +1,1 @@
-FH6-HorizonTuner Wiki · 以目前 `main` 的公開功能為準 · [Repository](https://github.com/eddie772tw/FH6-HorizonTuner) · [Releases](https://github.com/eddie772tw/FH6-HorizonTuner/releases)
+FH6-HorizonTuner Wiki · v1.6.1 已發布 Rust backend / MCP Beta · PR #443（Rust hardening、Agent CLI、Python runtime retirement）尚未合併或發布 · [Repository](https://github.com/eddie772tw/FH6-HorizonTuner) · [Releases](https://github.com/eddie772tw/FH6-HorizonTuner/releases)

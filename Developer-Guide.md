@@ -1,15 +1,16 @@
 # Developer Guide：開發者指南
 
-本頁是給想從 source build、維護功能或建立自訂 HUD 的開發者。Wiki 內容以目前 `main` 的可觀察行為為準；若 source、Release artifact 與文件不一致，請先確認版本與 commit，再提出修正。
+本頁是給想從 source build、維護功能或建立自訂 HUD 的開發者。v1.6.1（tag commit `2426238830a776717ca23173677adc26f4bae074`）已發布 Rust backend / MCP Beta；本 Wiki 對照的 `main` 為後續 commit `ec7d769`。[PR #443](https://github.com/eddie772tw/FH6-HorizonTuner/pull/443) 目前 OPEN、尚未合併或發布，範圍是補強 Rust 原生媒體與功能契約、加入 Rust Agent CLI，並移除剩餘 Python backend runtime。
 
 ## Repository 導覽
 
 ```text
-backend/                 FastAPI、telemetry、session、tuning、MCP、設定與匯出
+backend-rust/            已於 v1.6.1 發布 Beta；sidecar、telemetry、session、tuning、MCP、設定與匯出
+backend/                 既有 Python backend runtime；PR #443 移除 runtime，保留必要資料與選用工具
 frontend/                React/Tauri UI、Dashboard、Tuning、HUD、Settings
 hud_overlay/             內建 HUD package 與共用 telemetry/media 元件
 docs/                    校準、MCP、portable HUD、release 與開發交接文件
-src-tauri/                Tauri shell、sidecar、更新與 Windows release 整合
+frontend/src-tauri/       Tauri shell、sidecar、更新與 Windows release 整合
 .github/workflows/        CI、測試、installer/portable 與 updater artifacts
 ref/FH6-HorizonTuner.wiki/  GitHub Wiki 的獨立 Git repository
 ```
@@ -34,14 +35,15 @@ ref/FH6-HorizonTuner.wiki/  GitHub Wiki 的獨立 Git repository
 pnpm --dir frontend install --frozen-lockfile
 pnpm --dir frontend run build
 
-# Python compile/import-level checks
-python -m compileall backend
+# Rust backend contracts
+cargo test --locked --manifest-path backend-rust/Cargo.toml
+cargo test --locked --manifest-path backend-rust/Cargo.toml --no-default-features
 
 # Markdown whitespace check
 git diff --check
 ```
 
-實際 CI 仍可能包含 Python tests、Node tests、Tauri build、artifact pairing 與 updater signature 檢查；本機完成單一命令不代表完整 release readiness。變更 runtime、release 或 deployment 行為時，應以對應的 workflow 與審查規則為準。
+Rust backend 與 MCP Beta 已在 v1.6.1 發布。PR #443 補強 Rust 原生媒體與 API/MCP/CLI 功能契約、增加 Rust Agent CLI，並退役 Python backend runtime；Python 留作選用維護與發行工具。該 PR 的 CI 涵蓋前端、Tauri 與打包契約；單一本機命令不代表 release readiness。Windows WASAPI/GSMTC 是 Windows 原生能力。後續主線 [PR #426](https://github.com/eddie772tw/FH6-HorizonTuner/pull/426) 的 Linux x64 Full no-HUD build 保留調校、遙測與 MCP，不提供 HUD/原生音訊媒體，並停止支援 macOS；這是主線開發狀態，v1.6.1 Release 僅提供 Windows 產物。平台與產物詳情以 repository release 文件為準。
 
 ## 自訂 HUD 開發提示
 
@@ -87,8 +89,8 @@ Wiki live site 只呈現其預設分支；本專案目前使用 `master`。若�
 
 ## English
 
-The repository is split into backend, frontend/Tauri UI, HUD packages, docs, and release workflows. UDP telemetry enters through the backend, while WebSocket serves live UI/HUD updates and bounded HTTP queries serve history. Tuning solvers produce recommendations only; MCP is localhost read-only; the Wiki is a separate Git repository under `ref/FH6-HorizonTuner.wiki` on `master`. Validate docs links and version-sensitive claims when `main` changes.
+Published v1.6.1 (tag commit `2426238830a776717ca23173677adc26f4bae074`) includes the Rust backend and MCP Beta; the Wiki's `main` reference is the later commit `ec7d769`. PR #443 remains open and unreleased: it hardens Rust native media and feature contracts, adds the Rust Agent CLI, and retires the remaining Python backend runtime. Python remains for optional maintenance and release tools. Later main PR #426 adds Linux x64 Full no-HUD builds with tuning, telemetry, and MCP, and drops macOS support; v1.6.1 release artifacts are Windows-only. The Wiki is a separate Git repository on `master`.
 
 ## 日本語
 
-Repository は backend、frontend/Tauri UI、HUD package、docs、release workflow に分かれています。UDP telemetry は backend に入り、WebSocket は live UI/HUD、履歴は範囲付き HTTP query が扱います。Tuning solver は提案のみで、MCP は localhost read-only です。Wiki は `ref/FH6-HorizonTuner.wiki` の独立 Git repository で、`master` を公開ブランチとして管理します。
+公開済み v1.6.1（tag commit `2426238830a776717ca23173677adc26f4bae074`）には Rust backend / MCP Beta が含まれます。Wiki が参照する後続の `main` は `ec7d769` です。PR #443 は未マージ・未リリースで、Rust の補強、Rust Agent CLI の追加、残る Python backend runtime の廃止を行います。Python は選択式の保守・リリースツールに残ります。後続 main の PR #426 では Linux x64 Full no-HUD build が tuning、telemetry、MCP を提供し、macOS は非対応となります。v1.6.1 の公開成果物は Windows のみです。Wiki は独立した Git repository の `master` で管理します。

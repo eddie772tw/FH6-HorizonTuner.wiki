@@ -1,6 +1,6 @@
 # MCP Integration：連接 AI 工具
 
-FH6-HorizonTuner backend 提供 localhost、read-only 的 Streamable HTTP MCP endpoint。它和 telemetry listener 共用同一個 backend process，因此 AI 查詢的是目前應用程式使用的 telemetry/session 資料邊界。
+FH6-HorizonTuner 提供 localhost、read-only 的 Streamable HTTP MCP endpoint。Rust backend / MCP Beta 已隨 v1.6.1 發布；[PR #443](https://github.com/eddie772tw/FH6-HorizonTuner/pull/443) 尚未合併，會補強既有 Rust MCP 與功能契約、加入 Rust Agent CLI，並移除剩餘 Python backend runtime。MCP 與 telemetry listener 共用同一個 backend process，因此 AI 查詢的是目前應用程式使用的 telemetry/session 資料邊界。
 
 ## 使用前條件
 
@@ -45,7 +45,7 @@ codex mcp get fh6-horizon-tuner
 }
 ```
 
-不同客戶端的設定檔位置不同；請保留 `url` 指向 `/mcp`，不要改成 legacy SSE 路由或執行另一個 Python MCP process。
+不同客戶端的設定檔位置不同；請保留 `url` 指向 `/mcp`，不要改成 legacy SSE 路由或啟動第二個 MCP server。
 
 ## 可以查詢什麼
 
@@ -134,8 +134,8 @@ Live tool 是 point-in-time snapshot；要觀察後續資料，客戶端必須�
 
 ## English
 
-The backend exposes a localhost, read-only Streamable HTTP MCP endpoint at `/mcp`. It provides 26 tools for live telemetry, sessions, tuning captures, drag analysis, car data, tuning solvers, settings, HUD configuration, and logs. It does not control the game, write tuning values, expose arbitrary SQL, or provide a second telemetry listener.
+The Rust backend and MCP Beta shipped in v1.6.1. PR #443 remains open and unreleased; it hardens the existing Rust MCP and feature contracts, adds the Rust Agent CLI, and retires the remaining Python backend runtime. The localhost, read-only Streamable HTTP `/mcp` endpoint provides 26 tools for telemetry, sessions, captures, drag analysis, car data, tuning solvers, settings, HUD configuration, and logs.
 
 ## 日本語
 
-Backend は localhost の read-only Streamable HTTP MCP endpoint `/mcp` を提供します。Live telemetry、Session、tuning capture、Drag、車両情報、solver、Settings、HUD、log を取得できます。ゲーム操作、調整値の書き込み、任意 SQL、2 つ目の telemetry listener は提供しません。
+Rust backend / MCP Beta は v1.6.1 で公開済みです。PR #443 は未マージ・未リリースで、既存 Rust MCP と機能契約の補強、Rust Agent CLI の追加、残る Python backend runtime の廃止を行います。localhost read-only の Streamable HTTP `/mcp` endpoint から telemetry、Session、capture、Drag、車両情報、solver、Settings、HUD、log を参照できます。

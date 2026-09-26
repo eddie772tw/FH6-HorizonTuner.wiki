@@ -4,11 +4,13 @@
 
 完整原始規格仍保留在 Repository 的 [`hud_overlay/HUD_DEVELOPMENT_GUIDE.md`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/main/hud_overlay/HUD_DEVELOPMENT_GUIDE.md)。本 Wiki 頁面將它整理成實際開發時的決策順序，並以目前 `main` 的程式行為為準。
 
+> Rust backend sidecar 已隨 v1.6.1 Beta 發布。[PR #443](https://github.com/eddie772tw/FH6-HorizonTuner/pull/443) 尚未合併，內容是補強既有 Rust backend，並移除剩餘 Python backend runtime；PR 專屬變更尚未發布。
+
 ## 1. 先理解資料流
 
 ```mermaid
 flowchart LR
-    UDP[Forza Data Out UDP 60Hz] --> Backend[Python telemetry backend]
+    UDP[Forza Data Out UDP 60Hz] --> Backend[Rust backend sidecar]
     Backend --> TWS[/ws/telemetry]
     Backend --> OWS[/ws/overlay]
     TWS --> Coord[shared/coordinator.js]
@@ -26,7 +28,7 @@ flowchart LR
 
 | 區域 | 責任 | 新增樣式時是否通常要修改 |
 | --- | --- | --- |
-| `backend` | 取得 UDP、系統音訊/媒體並提供 API/WebSocket | 否；除非真的新增資料來源 |
+| `backend-rust` | 取得 UDP、系統音訊/媒體並提供 API/WebSocket | 否；除非真的新增資料來源 |
 | `frontend` Overlay control | 顯示設定、保存設定、發送控制訊息 | 否；一般 style 由動態 scanner 發現 |
 | `hud_overlay/index.html` | launcher host、style URL、iframe、共用卡片與事件轉送 | 否；避免重新建立靜態 HUD 清單 |
 | `hud_overlay/shared` | canonical telemetry、訊息協定、樣式 registry 與卡片 | 只有共用契約需要改變時 |

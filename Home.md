@@ -4,8 +4,8 @@ FH6-HorizonTuner 是《極限競速：地平線 6》的即時遙測分析、車�
 
 本 Wiki 以繁體中文為主要說明語言，並在各頁提供 English / 日本語的重點摘要。完整的程式碼、測試、技術研究與開發規範仍以 [GitHub Repository](https://github.com/eddie772tw/FH6-HorizonTuner) 為準。
 
-> 文件快照：`origin/main` `4a3dfc3`（2026-09-03）
-> 適用範圍：目前 `main` 的公開功能；版本特定差異請以 [Releases](https://github.com/eddie772tw/FH6-HorizonTuner/releases) 為準。
+> 文件對照：`main` `ec7d769`；已發布的 v1.6.1 tag 指向 `2426238830a776717ca23173677adc26f4bae074`，包含 Rust backend / MCP Beta。
+> 狀態：Rust backend 已隨 v1.6.1 Beta 發布。[PR #443](https://github.com/eddie772tw/FH6-HorizonTuner/pull/443) 仍為 OPEN、未合併或發布；該 PR 補強 Rust 原生媒體與功能契約、加入 Rust Agent CLI，並移除剩餘 Python backend runtime。PR 內容不代表已發布功能。
 
 ## 從這裡開始
 
@@ -45,11 +45,11 @@ FH6-HorizonTuner 是《極限競速：地平線 6》的即時遙測分析、車�
 
 ## English
 
-FH6-HorizonTuner is a Forza Horizon 6 telemetry dashboard, tuning workbench, racing HUD overlay, drag-test recorder, and post-race analysis tool. Start with [[Onboarding|Onboarding]] and [[Get Started|Getting-Started]]. The Wiki is user-facing documentation; implementation details remain in the repository.
+FH6-HorizonTuner is a Forza Horizon 6 telemetry dashboard, tuning workbench, racing HUD overlay, drag-test recorder, and post-race analysis tool. The published v1.6.1 (tag commit `2426238830a776717ca23173677adc26f4bae074`) includes Rust backend / MCP Beta. PR #443 remains open and unreleased; it hardens Rust native media and feature contracts, adds the Rust Agent CLI, and removes the remaining Python backend runtime. The Wiki follows `main` at `ec7d769`; PR-only changes are not released features.
 
 ## 日本語
 
-FH6-HorizonTuner は Forza Horizon 6 向けのテレメトリーダッシュボード、チューニングワークベンチ、レーシング HUD、ドラッグテスト、走行後分析ツールです。まず [[Onboarding|Onboarding]] と [[Get Started|Getting-Started]] を確認してください。実装の詳細は GitHub Repository を参照してください。
+FH6-HorizonTuner は Forza Horizon 6 向けのテレメトリーダッシュボード、チューニングワークベンチ、レーシング HUD、ドラッグテスト、走行後分析ツールです。v1.6.1 には Rust backend / MCP Beta が含まれます。PR #443 は未マージ・未リリースで、Rust の補強、Agent CLI 追加、残存 Python backend runtime の削除を行います。まず [[Onboarding|Onboarding]] と [[Get Started|Getting-Started]] を確認してください。
 
 ## 其他入口
 
