@@ -1,21 +1,21 @@
 # Developer Guide：開發者指南
 
-本頁是給想從 source build、維護功能或建立自訂 HUD 的開發者。v1.6.1（tag commit `2426238830a776717ca23173677adc26f4bae074`）已發布 Rust backend / MCP Beta；本 Wiki 對照的 `main` 為後續 commit `ec7d769`。[PR #443](https://github.com/eddie772tw/FH6-HorizonTuner/pull/443) 目前 OPEN、尚未合併或發布，範圍是補強 Rust 原生媒體與功能契約、加入 Rust Agent CLI，並移除剩餘 Python backend runtime。
+本頁對照公開版 [v1.8](https://github.com/eddie772tw/FH6-HorizonTuner/releases/tag/v1.8)（`43d0abb`）。v1.8 使用 Rust backend、MCP 與 Agent CLI，產品執行不需要 Python；Python 僅保留給選用維護／發行工具。未來 main 的改動請另外核對，不將未發布 PR 當成 release 功能。
 
 ## Repository 導覽
 
 ```text
-backend-rust/            已於 v1.6.1 發布 Beta；sidecar、telemetry、session、tuning、MCP、設定與匯出
-backend/                 既有 Python backend runtime；PR #443 移除 runtime，保留必要資料與選用工具
+backend-rust/            正式 Rust runtime；sidecar、telemetry、session、tuning、MCP、設定與匯出
+backend/                 車庫資源及既有開發資料路徑；沒有 Python server
 frontend/                React/Tauri UI、Dashboard、Tuning、HUD、Settings
 hud_overlay/             內建 HUD package 與共用 telemetry/media 元件
 docs/                    校準、MCP、portable HUD、release 與開發交接文件
 frontend/src-tauri/       Tauri shell、sidecar、更新與 Windows release 整合
 .github/workflows/        CI、測試、installer/portable 與 updater artifacts
-ref/FH6-HorizonTuner.wiki/  GitHub Wiki 的獨立 Git repository
+companion/               Android Companion Beta（另行 source build）
 ```
 
-主要 UI 入口分成 Full 與 Lite 兩條產品路徑：Full 提供 Telemetry、Tuning、Car Parameters、HUD Overlay、Settings；Telemetry 內含 Live/Dashboard、Post-Race Analysis 與 Drag Test。Lite 保留 Dashboard、HUD Overlay 與 Settings 的輕量路徑。
+共享 AppShell 管理工作區與應用程式選單。Full 提供 Live、Tune、Sessions、HUD；Lite 提供 Live、HUD。Linux Full 不提供 HUD；Settings、Appearance、Diagnostics、About 在應用程式選單。
 
 ## 資料與功能邊界
 
@@ -43,7 +43,9 @@ cargo test --locked --manifest-path backend-rust/Cargo.toml --no-default-feature
 git diff --check
 ```
 
-Rust backend 與 MCP Beta 已在 v1.6.1 發布。PR #443 補強 Rust 原生媒體與 API/MCP/CLI 功能契約、增加 Rust Agent CLI，並退役 Python backend runtime；Python 留作選用維護與發行工具。該 PR 的 CI 涵蓋前端、Tauri 與打包契約；單一本機命令不代表 release readiness。Windows WASAPI/GSMTC 是 Windows 原生能力。後續主線 [PR #426](https://github.com/eddie772tw/FH6-HorizonTuner/pull/426) 的 Linux x64 Full no-HUD build 保留調校、遙測與 MCP，不提供 HUD/原生音訊媒體，並停止支援 macOS；這是主線開發狀態，v1.6.1 Release 僅提供 Windows 產物。平台與產物詳情以 repository release 文件為準。
+v1.8 使用 Rust backend、MCP 與 Agent CLI，產品執行不需要 Python；Python 僅保留給選用維護／發行工具。Windows 保留原生 WASAPI/GSMTC 與 HUD；v1.8 已發布 Linux x86_64 Full no-HUD AppImage。macOS 不支援。精確建置方式與平台限制見 [開發指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/guides/development.md) 與 [跨平台發行指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/guides/cross-platform-release.md)。單一本機命令不代表完整 release readiness。
+
+正式調校公式、資格、readiness 與診斷由 Rust 擁有。前端只做流程、輸入草稿與顯示轉換；凍結的 TypeScript 模型是測試參考，不是 production fallback。桌面、MCP `calculate_tuning_workflow` 與 CLI `solve workflow` 共用 owner。
 
 ## 自訂 HUD 開發提示
 
@@ -68,10 +70,11 @@ hud_overlay/my-hud/
 
 ## Wiki 的 Git 工作流
 
-Wiki 是獨立 repository，位於：
+Wiki 是獨立 repository，可在自選的乾淨目錄 clone：
 
-```text
-ref/FH6-HorizonTuner.wiki
+```sh
+git clone https://github.com/eddie772tw/FH6-HorizonTuner.wiki.git
+cd FH6-HorizonTuner.wiki
 ```
 
 在該資料夾內直接使用既有 Git 方法：
@@ -89,8 +92,8 @@ Wiki live site 只呈現其預設分支；本專案目前使用 `master`。若�
 
 ## English
 
-Published v1.6.1 (tag commit `2426238830a776717ca23173677adc26f4bae074`) includes the Rust backend and MCP Beta; the Wiki's `main` reference is the later commit `ec7d769`. PR #443 remains open and unreleased: it hardens Rust native media and feature contracts, adds the Rust Agent CLI, and retires the remaining Python backend runtime. Python remains for optional maintenance and release tools. Later main PR #426 adds Linux x64 Full no-HUD builds with tuning, telemetry, and MCP, and drops macOS support; v1.6.1 release artifacts are Windows-only. The Wiki is a separate Git repository on `master`.
+v1.8 uses Rust for the backend, MCP and Agent CLI; Python is optional maintenance tooling. Rust owns production tuning decisions; frozen TypeScript models are test references only. Windows supports Full/Lite and HUD. Linux x86_64 Full no-HUD AppImage is published; macOS is unsupported. Wiki commits live in the separate .wiki.git repository on master.
 
 ## 日本語
 
-公開済み v1.6.1（tag commit `2426238830a776717ca23173677adc26f4bae074`）には Rust backend / MCP Beta が含まれます。Wiki が参照する後続の `main` は `ec7d769` です。PR #443 は未マージ・未リリースで、Rust の補強、Rust Agent CLI の追加、残る Python backend runtime の廃止を行います。Python は選択式の保守・リリースツールに残ります。後続 main の PR #426 では Linux x64 Full no-HUD build が tuning、telemetry、MCP を提供し、macOS は非対応となります。v1.6.1 の公開成果物は Windows のみです。Wiki は独立した Git repository の `master` で管理します。
+v1.8 の backend、MCP、Agent CLI は Rust です。Python は任意の保守ツールのみです。調整判断の owner は Rust で、凍結 TypeScript モデルはテスト参照です。Windows Full/Lite と Linux x86_64 Full no-HUD を公開し、macOS は非対応です。Wiki は別の .wiki.git の master で管理します。
