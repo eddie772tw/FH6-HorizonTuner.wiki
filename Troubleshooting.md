@@ -53,10 +53,14 @@
 ## Tuning 建議不合理或不能套用
 
 - 確認 Step 1 的車輛、驅動形式、胎種、引擎與改裝輸入正確。
-- 先完成 Step 2–4，再用 Step 5 的 telemetry diagnosis 驗證；不要把 solver 輸出視為遊戲內已套用的設定。
+- v1.8 為四階段：Step 2 底盤／輪胎、Step 3 動力觀測／齒比、Step 4 驗證。Step 4 需要合格證據及可用齒比，不能只靠走過頁面解鎖。
 - Developer Tuning View 的 solver、slider mapping 與 priors 是校準中的輔助資料，不等於已驗證的 production constants。
-- Step 5 建議可能因輪胎、路面、季節、輔助與駕駛方式不同而改變；一次只採用少量建議，再回到遊戲測試。
+- CVT qualified 只代表 capture 資格，solver 與 ratio preview 尚未提供；不要使用 legacy solver 繞過。EV 的回放測試也不是實車端到端驗收。
+- 一次只採用少量建議，再回到遊戲測試。
 - 若事件 feed 顯示衝突，先查看 active/applied/all filter 與 confidence，再決定是否採用單一建議或 Adopt All Suggestions。
+
+- CSV 匯入預覽不建立已保存 Session，因此不能重新匯出或直接啟動 MoTeC。
+- 沒有完整有效圈時預設匯出可能拒絕；先檢查錄製窗口，必要時明確選擇原始資料。LD/LDX 仍是未完成真實 MoTeC 驗收的實驗性格式。
 
 ## 畫面卡頓或更新延遲
 
