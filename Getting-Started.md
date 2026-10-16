@@ -4,7 +4,7 @@
 
 ## 1. 選擇下載版本
 
-請從 [GitHub Releases](https://github.com/eddie772tw/FH6-HorizonTuner/releases) 下載與用途相符的檔案：
+請從 [v1.8 Release](https://github.com/eddie772tw/FH6-HorizonTuner/releases/tag/v1.8) 下載與用途相符的檔案：
 
 | Release artifact | 適用情境 |
 | --- | --- |
@@ -13,6 +13,7 @@
 | `FH6-HorizonTuner-Full-Portable.exe` | 不需安裝的完整可攜版 |
 | `FH6-HorizonTuner-Lite-Portable.exe` | 不需安裝的精簡可攜版 |
 | `FH6-HorizonTuner-Portable-Bundle.zip` | 同時包含 Full 與 Lite portable executable 的便利壓縮包 |
+| `FH6-HorizonTuner-Full-Linux-x86_64.AppImage` | Linux x86_64 Full，無 HUD／原生音訊媒體；沒有 Linux Lite |
 
 Full 與 Lite Installer 是彼此獨立的選項，不需要先安裝另一個版本。手動執行 Installer 或 Portable 時不需要自行下載 sidecar；backend 已嵌入 Tauri host。
 
@@ -32,7 +33,13 @@ Full 與 Lite Installer 是彼此獨立的選項，不需要先安裝另一個�
 2. 建議不要放在需要系統管理員權限的目錄。
 3. 直接執行 Full 或 Lite Portable EXE。
 
-v1.6.1 Release 已包含 Rust backend Beta，並使用 sidecar；設定、Session、tuning、car parameters、語系與自訂 HUD 儲存在既有使用者資料目錄。PR #443 尚未合併，會補強 Rust backend 並移除剩餘 Python runtime；狀態見 [首頁](Home)。
+v1.8 使用 Rust backend、MCP 與 Agent CLI，產品執行不需要 Python；Python 僅保留給選用維護／發行工具。 設定、Session、tuning 與自訂 HUD 請先備份再升級。
+
+### Linux 與 Android
+
+Linux AppImage 需相容 WebKitGTK／GTK 與圖形環境；可使用 FUSE 或 AppImage extraction 模式。只提供 x86_64 Full no-HUD，不提供 macOS、Linux ARM、DEB/RPM 或 Linux Lite。安裝與資料路徑請看 [跨平台指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/guides/cross-platform-release.md)。
+
+Android Companion 為 Beta，v1.8 Release 沒有 APK，需依 [Companion 指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/companion/README.md) 從原始碼建置。它透過 LAN 配對或 USB/ADB 使用主機資料，不取代主機 backend；原生主題／裝置驗收限制仍保留。
 
 ## 3. 在遊戲中開啟 Data Out
 
@@ -52,7 +59,7 @@ v1.6.1 Release 已包含 Rust backend Beta，並使用 sidecar；設定、Sessio
 啟動 Full 或 Lite 後：
 
 1. 等待 backend / sidecar ready。
-2. 開啟 Telemetry Dashboard。
+2. 開啟 Live 工作區的 Telemetry Dashboard。
 3. 確認 Navigation 的 Data Out health 不再顯示 disconnected。
 4. 在遊戲中行駛，確認速度、RPM、檔位或踏板資料會變化。
 5. 若只看到靜態畫面，依 [[Telemetry 排錯|Troubleshooting]] 的順序檢查，不要重複開啟多個 backend。
@@ -68,6 +75,8 @@ v1.6.1 Release 已包含 Rust backend Beta，並使用 sidecar；設定、Sessio
 Release Build 會優先使用 HTTP `8001`；若被占用，會改用可用的動態 port。實際 port 會寫入 `logs/web_port.txt`，也會在 Settings 的 MCP 卡片顯示。
 
 ## 5. Full 與 Lite 的差異
+
+Windows Full 的工作區為 Live、Tune、Sessions、HUD；Lite 為 Live、HUD。Settings、Appearance、Diagnostics、About 位於應用程式選單。下表的 HUD 指 Windows 版本；Linux Full 沒有 HUD。
 
 | 功能 | Full | Lite |
 | --- | :---: | :---: |
@@ -108,8 +117,8 @@ Lite 與 Full 共用 telemetry/backend 生命週期和 HUD 能力，適合只需
 
 ## English
 
-Download Full or Lite from Releases, enable Forza Data Out, set the game IP to `127.0.0.1` and UDP port to `8000`, then launch the application. v1.6.1 includes the Rust backend Beta; PR #443 remains unreleased and hardens the backend while retiring the remaining Python runtime. Full includes tuning, vehicle parameters, drag testing, and post-race analysis; Lite includes Dashboard, HUD Overlay, and Settings. Development HTTP/WebSocket uses `8001`; Release may use a dynamic port if `8001` is occupied.
+Use the published v1.8 Windows Full/Lite installers or portable executables, or Linux x86_64 Full no-HUD AppImage. Android Companion is source-build Beta; no APK is attached to v1.8. Enable Data Out to the receiving host on UDP 8000 (127.0.0.1 only on the same computer). The product runtime is Rust and requires no Python. Full has Live, Tune, Sessions and HUD workspaces; Lite has Live and HUD. Settings is in the app menu; update controls are inside Settings. Use the actual HTTP/MCP port shown by the app.
 
 ## 日本語
 
-Releases から Full または Lite をダウンロードし、ゲームの Data Out を有効にして IP `127.0.0.1`、UDP ポート `8000` を設定します。v1.6.1 には Rust backend Beta が含まれます。PR #443 は未リリースで、backend を補強し残る Python runtime を廃止します。Full 版にはチューニング、車両パラメータ、ドラッグテスト、走行後分析が含まれ、Lite 版は Dashboard、HUD、Settings を提供します。Release 版の HTTP ポートは `8001` が使用できない場合に動的ポートへ切り替わります。
+v1.8 は Windows Full/Lite と Linux x86_64 Full no-HUD AppImage を提供します。Android Companion はソースビルド Beta で APK は同梱されません。Data Out の送信先は受信 PC、UDP 8000 です。同一 PC の場合だけ 127.0.0.1 を使用します。Rust runtime に Python は不要です。Full は Live/Tune/Sessions/HUD、Lite は Live/HUD を持ち、設定はアプリメニューから開きます。
