@@ -1,52 +1,59 @@
 # HUD Overlay：賽車儀表覆蓋層
 
-HUD Overlay 是獨立於主 Dashboard 的透明賽車儀表視窗。它使用遊戲 Data Out 遙測，不需要注入遊戲或讀取遊戲記憶體；Full 與 Lite 都能使用 HUD。
+HUD Overlay 是獨立於主 Dashboard 的透明賽車儀表視窗。它使用遊戲 Data Out 遙測，不需要注入遊戲或讀取遊戲記憶體；Full 與 Lite 桌面版都能使用 HUD。本文以已發布的 [v1.8](https://github.com/eddie772tw/FH6-HorizonTuner/releases/tag/v1.8) 為準；網頁控制介面可以管理設定，但啟動透明視窗、click-through 與螢幕選擇需要原生 HUD host。
 
 ## HUD 專區導覽
 
 這一頁是使用者總覽；若要維護或開發 HUD，請依下列分工閱讀：
 
-- [[HUD 樣式參考|HUD-Style-Reference]]：逐一說明 10 個內建樣式的畫面功能、渲染實作、適用情境與額外設定。
+- [[HUD 樣式參考|HUD-Style-Reference]]：逐一說明 18 個內建 package（含 3 個預設隱藏的 WIP 樣式）的畫面功能、渲染實作、適用情境與額外設定。
 - [[HUD 開發指引|HUD-Overlay-Development]]：從建立 package、註冊 `HUDCore`、接線、測試到發布的開發流程。
 - [[HUD Shared Core|HUD-Shared-Core]]：UDP/WebSocket、canonical telemetry、frame pacing、BroadcastChannel、iframe message 與生命週期。
-- [[HUD Telemetry Cards|HUD-Telemetry-Cards]]：共用 G-Force、四角輪胎/懸吊、踏板、動力/扭力與 Live Map 卡片的資料和版面契約。
+- [[HUD Telemetry Cards|HUD-Telemetry-Cards]]：共用 G-Force、四角輪胎/懸吊、踏板、動力/扭力與 Compass 卡片的資料和版面契約。
 
 ## 啟動方式
 
 1. 先依 [[Get Started|Getting-Started]] 完成 Data Out 與 telemetry 連線。
 2. 開啟 `HUD Overlay` 分頁。
-3. 在 `General` 選擇 HUD style，確認 master switch 已開啟。
+3. 在啟動設定區選擇 HUD style，確認主儀表顯示開關已開啟。
 4. 調整 HUD scale、glow、custom color 與要顯示的元素。
 5. 按下啟動/Launch Overlay。
-6. 將透明 HUD 放到遊戲畫面適合的位置；遊戲執行期間不要關閉 backend。
+6. 選擇目標螢幕，透過縮放與版面設定調整位置；遊戲執行期間不要關閉 backend。
 
 ## 目前內建樣式
 
-目前 `main` 的內建 package 目錄包括：
+v1.8 原始碼包含 18 個內建 package：
 
 | Style ID | 風格/重點 |
 | --- | --- |
 | `advanced` | 高效能弧形轉速表、換檔燈、Boost 與動態資料 |
+| `ap1_rev_arc` | S2000 AP1-inspired 琥珀 LCD、弧形 RPM 帶與 signed BOOST/VAC |
+| `classic_jdm` | TRD／Defi 轉速錶、自訂三聯小錶 |
+| `cyberpunk_hud` | Cyberpunk-inspired 工業模組儀表（WIP） |
 | `drift` | Drift telemetry HUD，包含甩尾相關資訊 |
+| `fh5_arc` | FH5-inspired 緊湊弧錶（WIP） |
 | `fm4ui` | Forza Motorsport 4 數位儀表風格 |
 | `gt7` | Gran Turismo 7 風格底部 telemetry cluster、胎溫、踏板、G-Force |
+| `lfa_center_ring` | LFA 中央圓環、側錶、可展開圈速／唯讀媒體面板 |
+| `motec_gt3` | MoTeC C125-inspired 數位賽車顯示（WIP） |
 | `mw2005` | NFS Most Wanted 2005 類比轉速表與 NOS/Boost |
 | `nfs15` | Need for Speed 2015 風格數位弧形儀表 |
+| `r34_mfd` | Skyline R34 儀表與五種 MFD 模式 |
 | `s650_hmi` | Mustang S650 HMI，含 Normal、Track、Heritage、Foxbody 等 cluster |
 | `shift_tacho` | NFS Shift 風格高對比轉速表與換檔燈 |
 | `simple` | 簡潔圓形儀表，中央顯示速度與檔位 |
+| `stack_st8100` | ST8100-inspired 類比轉速、點陣 LCD、三組可設定警示 |
 | `vfd` | Retro VFD 風格，支援音訊 visualizer 與媒體資訊 |
 
-選單由 `/api/hud/styles` 動態掃描；因此未來增加合法 package 不應假設 HUD 數量固定，也不需要為一般自訂樣式修改 launcher 的靜態清單。
+選單由 `/api/hud/styles` 動態掃描。`cyberpunk_hud`、`fh5_arc`、`motec_gt3` 預設隱藏，可在進階設定開啟 `Show WIP Gauges`；目前已選中的 WIP 仍會保留在選單。package 數量不等於預設可見數量，一般自訂樣式不需要修改 launcher 清單。
 
 ## 可調整的範圍
 
-Overlay 控制頁依 category 提供設定：
+v1.8 控制頁分成啟動設定、版面設定與可展開的進階設定：
 
-- General：樣式、master switch、縮放、glow、色彩與 motion effect。
-- Displays：Telemetry cards、速度/檔位、輪胎、懸吊與其他資料顯示。
-- Gauges：G-Force radar、四角卡片、Pedal、Power/Torque 等圖表的尺度與位置。
-- Performance：Telemetry 元素、Live Map、透明度與高更新率顯示相關選項。
+- 啟動設定：啟動／關閉、樣式、重新整理、螢幕、整體縮放與單位。
+- 版面設定：元件開關、G-Force 對齊與位移、四角卡片、Compass、踏板及動力圖表的位置與尺度。
+- 進階設定：色彩、glow、motion、WIP 顯示、樣式專屬設定、音訊來源與效能選項。
 
 實際選項會依目前 HUD 與版本而不同；若看不到某個控制項，先確認該 style 是否支援該元素。
 
@@ -59,16 +66,18 @@ HUD 可以使用共用中央 telemetry cluster：
 - 四輪胎溫與滑移。
 - 油門/煞車波形。
 - 馬力/扭力圖。
-- Live Map。
+- Tape Compass 航向帶。
+
+v1.8 的共用卡片使用 Compass；舊版 Live Map、背景地圖與 POI 設定不再屬於目前 HUD 卡片契約。
 
 這些元素由共用資料通道提供，HUD 不應自行重新解釋單位、檔位或紅線語意。
 
 ## 系統音訊與媒體
 
-支援的 HUD（目前包括 VFD/Advanced 的相關路徑）可以接收：
+支援的 HUD 可以接收以下資料；VFD 使用音訊與媒體 hook，S650 的 `music` widget 與 LFA 展開頁提供唯讀媒體資訊：
 
 - Windows WASAPI loopback 音訊頻譜與左右 VU。
-- Windows GSMTC 媒體工作階段的歌曲標題、演出者與 playing/paused/none 狀態。
+- Windows GSMTC 媒體工作階段的歌曲標題、演出者與 playing/paused/none 狀態；支援的媒體頁另可顯示 provider 回報的封面與播放進度。
 
 音訊或媒體沒有資料時，HUD 應顯示靜音/空狀態，而不是把缺失資料當成錯誤的遙測值。
 
@@ -91,20 +100,20 @@ hud_overlay/
 
 以下名稱是保留的 helper directory，不會被列為可選 HUD package：`shared`、`assets`、`telemetry`、`common`、`fonts`、`css`、`js`。
 
-自訂 HUD 的完整開發契約可先看 [[HUD 開發指引|HUD-Overlay-Development]]；需要逐行對照實作時，再看 Repository 的 `hud_overlay/HUD_DEVELOPMENT_GUIDE.md`。
+自訂 HUD 的完整開發契約可先看 [[HUD 開發指引|HUD-Overlay-Development]]；需要逐行對照實作時，再看 Repository 的 [`hud_overlay/HUD_DEVELOPMENT_GUIDE.md`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/HUD_DEVELOPMENT_GUIDE.md) 與 [自訂 HUD 部署指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/guides/portable-custom-hud.md)。
 
 ## 畫面卡頓的處理
 
 - 先確認遊戲、HUD 與 Dashboard 是否同時高負載。
 - 減少不需要的共用 telemetry cards。
-- 調整 Live Map、四角卡片與圖表的 scale/opacity。
+- 調整 G-Force、四角卡片與圖表的 scale/opacity。
 - 若使用 uncapped 或高刷新率，先用穩定的遊戲幀率進行比較。
 - 若是資料停止更新而不是單純畫面卡頓，請先看 [[排錯|Troubleshooting]]。
 
 ## English
 
-HUD Overlay is a transparent, injection-free racing display driven by the same telemetry backend as the Dashboard. Built-in styles include `advanced`, `drift`, `fm4ui`, `gt7`, `mw2005`, `nfs15`, `s650_hmi`, `shift_tacho`, `simple`, and `vfd`. Release users can add a `hud_overlay/<name>/index.html` package beside the executable without rebuilding.
+v1.8 includes 18 built-in HUD packages; `cyberpunk_hud`, `fh5_arc`, and `motec_gt3` are WIP and hidden by default. Enable Show WIP Gauges to list them. Shared cards now include a tape compass instead of Live Map. Desktop Full/Lite builds provide the native transparent window; web controls alone cannot launch it. Custom `hud_overlay/<name>/index.html` packages beside the executable remain supported.
 
 ## 日本語
 
-HUD Overlay は Dashboard と同じテレメトリーを使う透明なレーシング表示で、ゲームへの injection は行いません。`advanced`、`drift`、`fm4ui`、`gt7`、`mw2005`、`nfs15`、`s650_hmi`、`shift_tacho`、`simple`、`vfd` などの内蔵スタイルがあります。Release 版では EXE の隣に `hud_overlay/<name>/index.html` を置いて再ビルドなしで追加できます。
+v1.8 には 18 個の内蔵 HUD package があり、`cyberpunk_hud`、`fh5_arc`、`motec_gt3` は WIP として通常は非表示です。Show WIP Gauges で表示できます。共通カードは Live Map ではなく帯状 Compass を使用します。透明ウィンドウには Full/Lite デスクトップ版の native host が必要です。EXE の隣に置くカスタム HUD package も引き続き利用できます。
