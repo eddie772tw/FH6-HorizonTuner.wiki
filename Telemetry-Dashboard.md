@@ -12,15 +12,14 @@ Live Dashboard 會依目前資料提供以下資訊：
 - 馬力、扭力與渦輪增壓圖表。
 - 四輪胎溫、胎壓、滑移角、滑移率與抓地狀態。
 - 四輪懸吊行程與車身動態。
-- Live Map 與即時位置/路線資訊（若當前資料包含有效位置）。
 - 依可用資料顯示的動態診斷與警告。
 
-卡片能依設定調整顯示、尺度、位置、透明度與字體大小。Telemetry 的即時資料和 HUD Overlay 使用同一個 backend telemetry snapshot，不會各自建立第二個 UDP listener。
+v1.8 Live 工作區提供五個可展開的卡片：Driver Inputs & Engine、Live Telemetry Traces、Vehicle Dynamics Overview、Tire Grip & Status、Suspension Travel。HUD 卡片的尺度／位置／透明度設定屬於 HUD 工作區，不是此 Dashboard 的任意拖曳配置。Telemetry 的即時資料和 HUD Overlay 使用同一個 backend telemetry snapshot，不會各自建立第二個 UDP listener。
 
 ## 如何確認資料正常
 
 1. 先完成 [[Get Started|Getting-Started]] 的遊戲 Data Out 設定。
-2. 打開 Dashboard 的 `Live` 子頁。
+2. 開啟 `Live` 工作區。
 3. 在遊戲中行駛或改變油門，確認速度/RPM/踏板值會變化。
 4. 確認四輪資料不是全部長時間維持 `0` 或 `unknown`。
 5. 若 Navigation 顯示 Data Out disconnected，先看 [[排錯|Troubleshooting]]。
@@ -58,8 +57,8 @@ Forwarding 是額外的 raw packet 複製通道，不是另一個 telemetry rece
 
 ## English
 
-The Live Dashboard reads Forza Data Out telemetry and shows speed, RPM, gear, PI/class, pedals, steering, G-Force, power/torque, boost, four-wheel tire data, suspension, vehicle dynamics, and the live map when available. Set the game UDP port to `8000`. Optional raw UDP forwarding defaults to `127.0.0.1:5300`.
+The Live Dashboard reads Forza Data Out telemetry and shows speed, RPM, gear, PI/class, pedals, steering, G-Force, power/torque, boost, four-wheel tire data, suspension, vehicle dynamics. Set the game UDP port to `8000`. Optional raw UDP forwarding defaults to `127.0.0.1:5300`.
 
 ## 日本語
 
-Live Dashboard は速度、RPM、ギア、PI/クラス、ペダル、ステアリング、G フォース、出力/トルク、ブースト、4 輪のタイヤ情報、サスペンション、車両ダイナミクス、Live Map を表示します。ゲームの Data Out UDP ポートは `8000` が既定値です。外部ツールへの raw UDP 転送は必要な場合だけ有効にしてください。
+Live Dashboard は速度、RPM、ギア、PI/クラス、ペダル、ステアリング、G フォース、出力/トルク、ブースト、4 輪のタイヤ情報、サスペンション、車両ダイナミクスを表示します。ゲームの Data Out UDP ポートは `8000` が既定値です。外部ツールへの raw UDP 転送は必要な場合だけ有効にしてください。
