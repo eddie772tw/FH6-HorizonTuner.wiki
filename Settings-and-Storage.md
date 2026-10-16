@@ -1,6 +1,6 @@
 # Settings、資料與儲存
 
-Settings 是所有版本共用的設定頁。變更會自動保存；開始調校或測試前，建議先確認語言、單位、telemetry port 與錄製選項。
+Settings 從應用程式選單開啟；Appearance、Diagnostics 與 About 也位於該選單。變更會自動保存；開始調校或測試前，建議先確認語言、單位、telemetry port 與錄製選項。
 
 ## Language
 
@@ -54,7 +54,7 @@ Settings 會顯示 Discord Rich Presence 狀態卡。若環境中沒有可用 Di
 - 開啟 tuning telemetry capture。
 - 收集帶有車輛、改裝、路面、天候與輔助設定的 A/B 測試資料。
 
-開啟此模式後，所有輸出仍須在遊戲內驗證；它不是比 legacy tuning view 更高的保證等級。
+開啟此模式後，所有輸出仍須在遊戲內驗證；它不是比正式工作流更高的保證等級；CVT 會回到正式 workflow 的限制。
 
 ## MCP Server
 
@@ -71,7 +71,7 @@ MCP 設定卡可以：
 Tauri Release Build 支援：
 
 - 啟動時背景檢查（可在設定中關閉自動檢查）。
-- Settings 頁面手動檢查。
+- 應用程式選單 → Settings 的更新區塊手動檢查。
 - Full 與 Lite 各自使用相符的更新 manifest。
 - Ed25519 signature 驗證與 sidecar lifecycle 保護。
 
@@ -82,8 +82,10 @@ Tauri Release Build 支援：
 Theme 功能提供：
 
 - 日/夜 appearance mode。
-- Halfmoon core theme：Default、Modern、Elegant。
-- 預設色彩 preset（Primary、Secondary、Accent）。
+- Halfmoon：Default、Modern、Elegant。
+- Swiss：Swiss Technical、Editorial、Contrast。
+- Rhine：Rhine Lab。
+- 11 組色彩 preset 與 Primary／Secondary／Accent 的色票、HEX 輸入。
 - 自訂 accent color。
 - HUD/GUI 可用的自訂 CSS 編輯入口，以及 theme JSON 匯入/匯出。
 
@@ -105,10 +107,12 @@ logs/
 
 若目錄不可寫，Release Build 會使用 AppData fallback。刪除或搬移 EXE 前，請先備份需要保留的設定、Session、tuning 與自訂 HUD。
 
+Linux 使用 Tauri app_data_dir，不寫入唯讀 AppImage mount。請依 [跨平台指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/guides/cross-platform-release.md) 找到資料目錄。Windows 的 EXE／AppData 說明不適用於 Linux。
+
 ## English
 
-Settings controls language, Metric/Imperial display units, power and spring units, the UDP telemetry port, optional raw packet forwarding, Dyno/Race Recording, Discord Rich Presence, Developer Tuning View, MCP, OTA update checks, and appearance themes. Release user data is stored beside the executable when writable, otherwise it falls back to AppData.
+Settings controls language, Metric/Imperial display units, power and spring units, the UDP telemetry port, optional raw packet forwarding, Dyno/Race Recording, Discord Rich Presence, Developer Tuning View, MCP, OTA update checks, and appearance themes. On Windows, release data uses the writable executable directory or AppData fallback; Linux uses Tauri app_data_dir. Appearance groups Halfmoon, Swiss and Rhine cores.
 
 ## 日本語
 
-Settings では言語、Metric/Imperial、出力とスプリング単位、UDP テレメトリーポート、raw packet 転送、Dyno/Race Recording、Discord Rich Presence、Developer Tuning View、MCP、更新確認、テーマを設定できます。Release 版のユーザーデータは EXE の隣に保存され、書き込めない場合は AppData に退避します。
+Settings では言語、Metric/Imperial、出力とスプリング単位、UDP テレメトリーポート、raw packet 転送、Dyno/Race Recording、Discord Rich Presence、Developer Tuning View、MCP、更新確認、テーマを設定できます。Windows のデータは EXE の隣、書込み不可なら AppData に保存します。Linux は Tauri app_data_dir を使用します。外観は Halfmoon／Swiss／Rhine に分類されます。
