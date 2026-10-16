@@ -1,4 +1,4 @@
-## FH6-HorizonTuner
+## FH6-HorizonTuner v1.8
 
 - [[首頁 / Home|Home]]
 - [[Onboarding 導覽|Onboarding]]
