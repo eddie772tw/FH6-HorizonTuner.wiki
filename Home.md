@@ -4,8 +4,16 @@ FH6-HorizonTuner 是《極限競速：地平線 6》的即時遙測分析、車�
 
 本 Wiki 以繁體中文為主要說明語言，並在各頁提供 English / 日本語的重點摘要。完整的程式碼、測試、技術研究與開發規範仍以 [GitHub Repository](https://github.com/eddie772tw/FH6-HorizonTuner) 為準。
 
-> 文件對照：`main` `ec7d769`；已發布的 v1.6.1 tag 指向 `2426238830a776717ca23173677adc26f4bae074`，包含 Rust backend / MCP Beta。
-> 狀態：Rust backend 已隨 v1.6.1 Beta 發布。[PR #443](https://github.com/eddie772tw/FH6-HorizonTuner/pull/443) 仍為 OPEN、未合併或發布；該 PR 補強 Rust 原生媒體與功能契約、加入 Rust Agent CLI，並移除剩餘 Python backend runtime。PR 內容不代表已發布功能。
+> 文件基準：2026-10-16 核對已發布 [v1.8](https://github.com/eddie772tw/FH6-HorizonTuner/releases/tag/v1.8)，tag 與當時 `main` 均為 `43d0abb2d7503ed93ff4294a7a3e17f89a103ca3`。本 Wiki 以此 release 為準；未來 main / PR 變更不會自動成為已發布功能。
+> v1.8 使用 Rust backend、MCP 與 Agent CLI，產品執行不需要 Python；Python 僅保留給選用維護／發行工具。歷史上的 v1.6.1 Rust/MCP Beta 與 PR #443 遷移狀態已不代表現況。
+
+## v1.8 更新重點
+
+- Race Analysis V2：自訂計時賽／漫遊路線、完整圈判定、原始與修剪後資料及匯出。
+- 四階段調校流程，由 Rust 統一產生建議與證據資格；EV 使用獨立動力證據。CVT 目前是選擇／採樣資格 foundation，尚無可套用 solver 或 ratio preview。
+- 新增 S2000 AP1、LFA、Skyline R34/NISMO MFD 與 Stack ST8100 HUD；新增 Swiss、Rhine Lab 主題系統。
+- Windows Full/Lite 與 Linux x86_64 Full no-HUD 產物已列於 v1.8 Release；Android Companion 仍為需原始碼建置的 Beta。
+- Release 的 EV/CVT Beta 標題不等於所有真實車種已完成驗收；原生 EV 實車端到端驗收與 CVT 實車校準仍不可宣稱通過。
 
 ## 從這裡開始
 
@@ -18,11 +26,11 @@ FH6-HorizonTuner 是《極限競速：地平線 6》的即時遙測分析、車�
 
 | 功能 | 可以做什麼 |
 | --- | --- |
-| 即時遙測 | 60Hz UDP Data Out、速度、轉速、檔位、動力、踏板、G-Force、四輪胎溫/滑移、懸吊與 Live Map |
-| 車輛調校 | 五步驟 Road、Drift、Rally、Drag 調校流程，包含齒比、底盤、胎壓/定位與 telemetry closed-loop calibration |
-| 賽後分析 | Session、Lap、GPS track heatmap、Lap Delta、車況 Debrief 與 MoTeC i2 橋接 |
+| 即時遙測 | 60Hz UDP Data Out、速度、轉速、檔位、動力、踏板、G-Force、四輪胎溫/滑移、懸吊 |
+| 車輛調校 | 四階段 Road、Drift、Rally、Cross Country、Drag 調校流程，包含齒比、底盤、胎壓/定位與 telemetry closed-loop calibration |
+| 賽後分析 | Race Analysis V2、自訂路線、Session/Lap、heatmap、Lap Delta、MoTeC CSV 與實驗性 LD/LDX |
 | 彈射測試 | 0–100 km/h、0–200 km/h、400 m 測試與歷史結果保存 |
-| HUD Overlay | 內建 HUD、可調整元件/縮放/位置/色彩，以及不需重建程式的自訂 HUD package |
+| HUD Overlay | Windows 內建 HUD、可調整元件/縮放/位置/色彩，以及不需重建程式的自訂 HUD package |
 | 車輛參數 | 車重、配重、動力、變速箱、輪胎、懸吊可調範圍、空力與 Dyno profile |
 | 設定與診斷 | 語言、單位、遙測轉發、錄製、Discord Rich Presence、MCP、OTA 更新、日誌與支援包 |
 | MCP | localhost、read-only Streamable HTTP MCP，供 Codex、Claude、Cursor、Cline 等查詢即時與歷史資料 |
@@ -45,11 +53,11 @@ FH6-HorizonTuner 是《極限競速：地平線 6》的即時遙測分析、車�
 
 ## English
 
-FH6-HorizonTuner is a Forza Horizon 6 telemetry dashboard, tuning workbench, racing HUD overlay, drag-test recorder, and post-race analysis tool. The published v1.6.1 (tag commit `2426238830a776717ca23173677adc26f4bae074`) includes Rust backend / MCP Beta. PR #443 remains open and unreleased; it hardens Rust native media and feature contracts, adds the Rust Agent CLI, and removes the remaining Python backend runtime. The Wiki follows `main` at `ec7d769`; PR-only changes are not released features.
+This Wiki targets published v1.8 (43d0abb), verified on 2026-10-16. It covers the Rust-only runtime, four-stage tuning workflow, Race Analysis V2, new HUDs and themes, and Windows / Linux Full no-HUD downloads. Android Companion remains a source-build Beta. EV native in-game acceptance is not established; CVT is an evidence foundation with no applicable gearing recommendation or ratio preview. Future main-only changes are not release features.
 
 ## 日本語
 
-FH6-HorizonTuner は Forza Horizon 6 向けのテレメトリーダッシュボード、チューニングワークベンチ、レーシング HUD、ドラッグテスト、走行後分析ツールです。v1.6.1 には Rust backend / MCP Beta が含まれます。PR #443 は未マージ・未リリースで、Rust の補強、Agent CLI 追加、残存 Python backend runtime の削除を行います。まず [[Onboarding|Onboarding]] と [[Get Started|Getting-Started]] を確認してください。
+本 Wiki は 2026-10-16 時点の公開済み v1.8（43d0abb）を基準とします。Rust runtime、4 段階調整、Race Analysis V2、新 HUD／テーマ、Windows と Linux Full no-HUD に対応します。Android Companion はソースビルドの Beta です。EV の実車エンドツーエンド検証完了は確認されておらず、CVT は証拠の資格判定までで、適用可能なギア推奨値や ratio preview はありません。未公開の main 変更とは区別します。
 
 ## 其他入口
 
