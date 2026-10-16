@@ -1,112 +1,66 @@
-# Tuning Workbench：五步驟調校工作台
+# Tuning Workbench：四階段調校工作台
 
-Full 版本的 Tuning Workbench 將車輛資料、賽事目標與 telemetry 觀察串成五個步驟。它的用途是提供可解釋、可調整和可驗證的起始設定，不是自動修改遊戲，也不是保證任何車輛都能直接使用的絕對答案。
+本頁對照 [v1.8](https://github.com/eddie772tw/FH6-HorizonTuner/releases/tag/v1.8)。Full 的 Tune 工作區使用四階段工作流；舊版五步驟的「齒比 → 底盤 → 胎壓 → Step 5 診斷」順序已不適用。
 
 ## 開始前
 
-先完成 [[Car Parameters|Car-Parameters]]：
+- 確認 [[車輛參數|Car-Parameters]]、車輛身份、PI/Class、改裝與遊戲可見滑桿範圍。
+- 顯示單位與遊戲單位要一致；輸入未知時保留未知，不要填假數值解鎖按鈕。
+- 觀測與設定須屬於目前車輛。換車、改裝或變更關鍵輸入後，重新檢查證據資格。
+- 建議由 Rust 統一計算；UI 不會把設定直接寫進遊戲。需自行套用並路測。
 
-- 車重與前後配重。
-- 驅動形式：FWD、RWD 或 AWD。
-- 輪胎種類與前後尺寸。
-- 動力、最大馬力/RPM、最大扭力/RPM。
-- 檔位數與變速箱資料。
-- 競賽懸吊的滑桿上下限。
-- 前後空力；填入 `0` 可使用自動推導邏輯。
+## Step 1：Goal & Setup
 
-若基本車輛資料不完整，調校流程會維持鎖定或顯示資料不足，不應用猜測值繞過限制。
+選擇 Road、Drift、Rally、Cross Country 或 Drag 目標，確認車輛機械輸入、季節、動力類型與變速箱能力。CVT 必須明確選擇，不會從車名或單一檔位自動推測。
 
-## Step 1：賽事目標與車輛輸入
+## Step 2：Chassis & Tires
 
-選擇其中一個調校目標：
+在機械輸入就緒後，查看懸吊、彈簧、防傾桿、阻尼、差速器、胎壓與定位等建議。輸入與可調範圍決定哪些結果可用，仍需檢查遊戲滑桿。
 
-| 目標 | 方向 |
+空力為選填：前後下壓力都留白會跳過空力修正；只有一端數值時需要前空力比例；兩端都有數值可直接使用。不要把數字 0 一律當作「自動推導」。
+
+## Step 3：Engine data & gearing
+
+ICE 使用實際引擎觀測與合格的 moving-sweep 證據建立動力帶；AEGO Road 同時分配一檔、終傳與最高檔。舊觀測可供查閱，但資料不足或目標不可行時會阻止推薦，最大馬力／扭力數字本身不是 measured readiness。
+
+EV 走獨立的動力證據／逐檔流程，保留車輛與設定來源，不以 ICE RPM sweep 替代。EV Beta 的實作與回放測試不等於真實原生 EV 的端到端遊戲驗收；本 Wiki 不宣稱後者已通過。
+
+### CVT 的目前限制
+
+v1.8 發行標題包含 EV/CVT Beta，但 CVT 是 foundation：選擇變速箱能力、原始 capture、來源與連續性資格、保存及重播。
+
+| 能力 | v1.8 行為 |
 | --- | --- |
-| Road / Circuit | 彎中穩定、空力效率與齒比連續性 |
-| Drift | 轉向反應、可控滑移與後軸動力 |
-| Rally / Off-Road | 懸吊行程、路面起伏與落地容錯 |
-| Drag | 起步抓地、載重轉移與直線加速 |
+| unknown / 未提供 | 需要先確認遊戲可見能力 |
+| fixed | 不支援調整 |
+| final-drive-only | 可以驗證 capture；solver 仍不支援 |
+| simulated-gears | 尚需另一個實車驗證切片 |
+| EV + CVT | 目前不支援此組合 |
 
-同時選擇遊戲季節，並確認車重、配重、驅動形式、輪胎複合物、進氣形式、動力與空力等輸入。季節會影響 Step 4 的胎壓偏置。
+`captureStatus: qualified` 不表示 CVT 物理已校準；`ratioPreview`、`gearing`、`recommendation` 仍為 null，`measuredEngine`、`gearingAvailable` 為 false。沒有可套用推薦，不要以 legacy solver 繞過限制。詳見 [CVT 契約](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/tuning/cvt-foundation.md)。
 
-## Step 2：Gearbox / AEGO 齒比
+## Step 4：Setup verification
 
-Step 2 以檔位數、動力帶、紅線與車速目標計算齒比建議，並提供齒比圖表/預設載入入口。使用者仍須在遊戲內確認：
+此步驟要求機械輸入、引擎輸入、量測證據及齒比可用性都就緒。若資料不足，先回 Step 1 或 Step 3 補齊；不能只按過前面頁面就視為合格。
 
-- 變速箱是否真的有相同檔位數。
-- 每個檔位可調範圍與終傳可調範圍。
-- 測試路線是否需要保留檔位連續性或起步加速。
-- Drag 設定是否會犧牲其他賽道的最高速或彎中表現。
+保存 baseline setup，記錄實際 run、摘要與 A/B 比較，再作出保留／調整決策。一次改少量且可解釋的參數，使用相同車輛、賽道、路面與駕駛條件比較。測試或工程先驗不能冒充官方遊戲常數。
 
-AEGO、4-speed Drag 與二次修正是本專案的模型策略；不要把它們稱為遊戲官方公式。
+## Developer Tuning View 與 AI 入口
 
-## Step 3：底盤與動態建議
+Developer View 是實驗性輸入／輸出與 capture 工具。未完整記錄遊戲版本、車輛身份、改裝、路面／天候與輔助設定的資料，不應升格成 production calibration profile。
 
-此步驟提供：
-
-- 前後防傾桿（ARB）。
-- 前後彈簧剛性。
-- 前後車高與 Forward Rake。
-- 前後 Rebound / Bump damping。
-- 差速器 Accel / Decel lock。
-- AWD center rear torque split。
-
-數值會依 Step 1 目標、車重、配重、驅動形式與可調範圍計算。顯示值會依 Settings 單位轉換；套用前應確認遊戲內滑桿的實際範圍。
-
-## Step 4：胎壓與定位
-
-Step 4 產生靜態起始值：
-
-- 前後冷胎壓。
-- 目標熱胎壓。
-- 季節胎壓偏置。
-- 前後 Camber。
-- 前後 Toe。
-- Caster。
-- 前後胎壁高度等幾何中間值。
-
-建議流程是把冷胎壓與定位角套用到遊戲，先行駛約兩圈，觀察四輪胎溫與熱胎壓，再進入 Step 5。計算結果是 baseline，不代表每種車、路面與駕駛風格都應使用相同數值。
-
-## Step 5：Telemetry Closed-Loop Calibration
-
-Step 5 需要實際 UDP telemetry，並以四輪資料做診斷：
-
-- 前/後軸最大滑移角。
-- 前/後軸平均滑移率。
-- 四輪胎溫與軸間溫差。
-- 四輪懸吊行程與觸底狀態。
-- 方向平衡：Understeer、Oversteer 或 Neutral Grip。
-- 使用者觀察到的入彎推頭、中段推頭或 Snap Oversteer。
-- 觀察到的前後熱胎壓。
-
-系統會顯示 axle balance、steering balance、suspension travel，並提出帶有 confidence、reason、current、target 與 delta 的微調建議。建議可以單獨採用，或在確認後採用全部建議；每個調整都應在遊戲內實際試駕。
-
-Step 5 的事件匣會累積 telemetry issue，區分 active、applied 與其他狀態，並透過衝突仲裁避免把互相矛盾的建議同時套用。事件匣是輔助決策工具，不是自動駕駛或自動調校。
-
-## Developer Tuning View
-
-Settings → Developer Options → `Use Developer Tuning View` 可開啟實驗性輸入/輸出介面。它適合開發者與實機校準資料收集：
-
-- 輸入與輸出會更直接暴露模型欄位。
-- 可開啟 Telemetry Capture，記錄 JSON / CSV。
-- 可透過 MCP 進行 capture summary、window query 與 A/B comparison。
-- 開發 solver 的 tire values 與 slider mapping 仍可能是 calibration prior。
-
-沒有完整 `gameBuild`、改裝清單、路面/天候與輔助設定的資料，不應升格成 production calibration profile。實機資料與 A/B SOP 請參考 Repository 的 `docs/calibration/`。
+正式 AI 調校使用 MCP `calculate_tuning_workflow` 或 Rust CLI `solve workflow`，共用桌面的 Rust owner。舊 `run_dev_tuning_solver`／`run_gearing_solver` 與 `solve chassis/gearing/full` 保留相容契約，不能當成正式工作流的替代品。請見 [[MCP 整合|MCP-Integration]]。
 
 ## 建議的調校迴圈
 
-```text
-車輛參數 → Step 1 目標 → Step 2–4 baseline
-    → 遊戲內套用 → 行駛/錄製 telemetry
-    → Step 5 診斷 → 只採用可理解的調整
-    → 再次測試並比較
-```
+車輛與目標 → 底盤／輪胎 → 合格動力觀測及齒比 → 遊戲內套用 → 驗證 run → A/B 比較 → 決策。
+
+來源：[工作流順序與 readiness](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/frontend/src/features/tuning/tuningWorkflow.ts)、[調校研究索引](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/tuning/README.md)。
 
 ## English
 
-The Full client provides a five-step tuning workflow: goal and vehicle inputs, AEGO gearing, chassis/dynamic recommendations, tire pressure and alignment, and telemetry-driven closed-loop calibration. Results are recommendations and calibration baselines, not guaranteed FH6 constants. The experimental Developer Tuning View is intended for controlled telemetry capture and validation.
+v1.8 uses four stages: Goal & Setup, Chassis & Tires, Engine data & gearing, and Setup verification. Rust owns recommendations and readiness. Step 4 requires qualified measured evidence and available gearing. EV uses its own evidence path; genuine native-EV end-to-end acceptance is not established here. CVT currently supports explicit selection, capture qualification and replay only: no solver, ratio preview or applicable recommendation. Legacy quick solvers must not bypass these restrictions.
 
 ## 日本語
 
-Full 版の Tuning Workbench は、目標/車両入力、AEGO ギア、シャシー、タイヤ空気圧/アライメント、テレメトリーによる closed-loop calibration の 5 段階です。結果は推奨値と校正用ベースラインであり、すべての車両に対する公式の絶対値ではありません。Developer Tuning View は実走データ収集と検証向けの実験機能です。
+v1.8 は Goal & Setup、Chassis & Tires、Engine data & gearing、Setup verification の 4 段階です。推奨値と readiness は Rust が管理します。Step 4 には適格な実測証拠と利用可能なギア結果が必要です。EV は専用の証拠経路を使いますが、実車のエンドツーエンド検証完了を意味しません。CVT は明示選択、採取データ資格、保存／再生までで、solver、ratio preview、適用可能な推奨値は未提供です。
