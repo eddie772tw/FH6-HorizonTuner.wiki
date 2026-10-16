@@ -1,1 +1,1 @@
-FH6-HorizonTuner Wiki · v1.6.1 已發布 Rust backend / MCP Beta · PR #443（Rust hardening、Agent CLI、Python runtime retirement）尚未合併或發布 · [Repository](https://github.com/eddie772tw/FH6-HorizonTuner) · [Releases](https://github.com/eddie772tw/FH6-HorizonTuner/releases)
+FH6-HorizonTuner Wiki · 公開版 v1.8 / 43d0abb 基準（2026-10-16 核對）· EV/CVT 驗收限制請見 [[調校工作台|Tuning-Workbench]] · [Repository](https://github.com/eddie772tw/FH6-HorizonTuner) · [Release v1.8](https://github.com/eddie772tw/FH6-HorizonTuner/releases/tag/v1.8)
