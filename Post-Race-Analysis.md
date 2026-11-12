@@ -57,7 +57,7 @@ Track Map 可以依指標查看路線資料，包括：
 - 預設匯出只使用完整有效區段；沒有有效樣本會報錯，須明確選擇原始匯出。LD 不會跨有效圈間的資料空洞插值，可改用 CSV 或檢查原始資料。
 - MoTeC viewer 是外部程式；未安裝時仍可使用檔案匯出。Linux 不提供本機 MoTeC 啟動。
 
-完整來源與單位限制見 [v1.8 賽事分析指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/guides/race-analysis.md)。本地測試不代表所有高速穿越場景、車種或 MoTeC 實機相容性通過。
+完整來源與單位限制見 [v1.8.4 賽事分析指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/guides/race-analysis.md)。本地測試不代表所有高速穿越場景、車種或 MoTeC 實機相容性通過。
 
 ## Session 管理提醒
 

@@ -1,6 +1,7 @@
-## FH6-HorizonTuner v1.8
+## FH6-HorizonTuner v1.8.4
 
 - [[首頁 / Home|Home]]
+- [[v1.8.4 Release Note|Release-Notes-v1.8.4]]
 - [[Onboarding 導覽|Onboarding]]
 - [[Get Started 開始使用|Getting-Started]]
 

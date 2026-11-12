@@ -33,7 +33,7 @@ Full 的入口是 Live、Tune、Sessions、HUD；Lite 是 Live、HUD。Settings�
 
 ## 使用前的最小條件
 
-1. Windows Full/Lite，或 Linux x86_64 Full no-HUD 的 v1.8 Release Build。
+1. Windows Full/Lite，或 Linux x86_64 Full no-HUD；請從 Releases 選擇已有產物的版本。
 2. 遊戲能正常啟用 Data Out telemetry。
 3. 遊戲與工具在同一台電腦時，使用 `127.0.0.1`；雙設備時，使用執行工具電腦的區域網路 IP。
 4. 遊戲 Data Out UDP port 與工具 Telemetry Port 必須一致，預設都是 `8000`。

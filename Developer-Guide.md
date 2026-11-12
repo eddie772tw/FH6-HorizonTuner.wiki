@@ -1,6 +1,6 @@
 # Developer Guide：開發者指南
 
-本頁對照公開版 [v1.8](https://github.com/eddie772tw/FH6-HorizonTuner/releases/tag/v1.8)（`43d0abb`）。v1.8 使用 Rust backend、MCP 與 Agent CLI，產品執行不需要 Python；Python 僅保留給選用維護／發行工具。未來 main 的改動請另外核對，不將未發布 PR 當成 release 功能。
+本頁對照原始碼 Tag [v1.8.4](https://github.com/eddie772tw/FH6-HorizonTuner/tree/v1.8.4)（runtime `11.45.26`）。v1.8.4 使用 Rust backend、MCP 與 Agent CLI，產品執行不需要 Python；Python 僅保留給選用維護／發行工具。未來 main 的改動請另外核對，不將未發布 PR 當成 release 功能。
 
 ## Repository 導覽
 
@@ -43,7 +43,7 @@ cargo test --locked --manifest-path backend-rust/Cargo.toml --no-default-feature
 git diff --check
 ```
 
-v1.8 使用 Rust backend、MCP 與 Agent CLI，產品執行不需要 Python；Python 僅保留給選用維護／發行工具。Windows 保留原生 WASAPI/GSMTC 與 HUD；v1.8 已發布 Linux x86_64 Full no-HUD AppImage。macOS 不支援。精確建置方式與平台限制見 [開發指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/guides/development.md) 與 [跨平台發行指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/guides/cross-platform-release.md)。單一本機命令不代表完整 release readiness。
+v1.8.4 使用 Rust backend、MCP 與 Agent CLI，產品執行不需要 Python；Python 僅保留給選用維護／發行工具。Windows 保留原生 WASAPI/GSMTC 與 HUD；Linux x86_64 Full no-HUD AppImage 依 Release 流程發布。macOS 不支援。精確建置方式與平台限制見 [開發指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/guides/development.md) 與 [跨平台發行指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/guides/cross-platform-release.md)。單一本機命令不代表完整 release readiness。
 
 正式調校公式、資格、readiness 與診斷由 Rust 擁有。前端只做流程、輸入草稿與顯示轉換；凍結的 TypeScript 模型是測試參考，不是 production fallback。桌面、MCP `calculate_tuning_workflow` 與 CLI `solve workflow` 共用 owner。
 
@@ -92,8 +92,8 @@ Wiki live site 只呈現其預設分支；本專案目前使用 `master`。若�
 
 ## English
 
-v1.8 uses Rust for the backend, MCP and Agent CLI; Python is optional maintenance tooling. Rust owns production tuning decisions; frozen TypeScript models are test references only. Windows supports Full/Lite and HUD. Linux x86_64 Full no-HUD AppImage is published; macOS is unsupported. Wiki commits live in the separate .wiki.git repository on master.
+v1.8.4 uses Rust for the backend, MCP and Agent CLI; Python is optional maintenance tooling. Rust owns production tuning decisions; frozen TypeScript models are test references only. Windows supports Full/Lite and HUD. Linux x86_64 Full no-HUD AppImage follows the separate Release publication flow; macOS is unsupported. Wiki commits live in the separate .wiki.git repository on master.
 
 ## 日本語
 
-v1.8 の backend、MCP、Agent CLI は Rust です。Python は任意の保守ツールのみです。調整判断の owner は Rust で、凍結 TypeScript モデルはテスト参照です。Windows Full/Lite と Linux x86_64 Full no-HUD を公開し、macOS は非対応です。Wiki は別の .wiki.git の master で管理します。
+v1.8.4 の backend、MCP、Agent CLI は Rust です。Python は任意の保守ツールのみです。調整判断の owner は Rust で、凍結 TypeScript モデルはテスト参照です。Windows Full/Lite と Linux x86_64 Full no-HUD の公開状態は Releases で確認し、macOS は非対応です。Wiki は別の .wiki.git の master で管理します。

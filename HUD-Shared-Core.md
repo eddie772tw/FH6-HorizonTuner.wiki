@@ -1,6 +1,6 @@
 # HUD Shared Core
 
-HUD style 是可替換的視覺層；資料接收、單位整理、frame pacing、生命週期和跨 iframe 傳送則由 shared core 統一處理。本頁以已發布的 v1.8 程式為準，說明這些共用模組的維護邊界。樣式實作請看 [[HUD 開發指引|HUD-Overlay-Development]]，共用卡片請看 [[HUD Telemetry Cards|HUD-Telemetry-Cards]]。
+HUD style 是可替換的視覺層；資料接收、單位整理、frame pacing、生命週期和跨 iframe 傳送則由 shared core 統一處理。本頁以v1.8.4 Tag 程式為準，說明這些共用模組的維護邊界。樣式實作請看 [[HUD 開發指引|HUD-Overlay-Development]]，共用卡片請看 [[HUD Telemetry Cards|HUD-Telemetry-Cards]]。
 
 ## 核心組成
 
@@ -58,7 +58,7 @@ coordinator 將 raw 欄位展開到輸出物件，並新增 `sourceTelemetry` �
 
 ### 單位原則
 
-coordinator 讀取 `window._currentHudConfig.effectiveUnits`，再依 speed、power、torque、boostPressure 決定顯示值。樣式應使用 `data.displayUnits`、對應的 `*_unit` 和已轉換欄位，不要看到 raw `PowerWatts` 就在每個頁面各自換算。胎溫的共用 raw 顯示基準是華氏；要顯示攝氏時使用共用 helper 或明確的單位轉換。v1.8 的 `data.displayUnits` 只包含上述四種單位，獨立溫度偏好須檢查 host payload／config 的 `effectiveUnits.temperature`；不要假設所有 card 都已接入此欄位。
+coordinator 讀取 `window._currentHudConfig.effectiveUnits`，再依 speed、power、torque、boostPressure 決定顯示值。樣式應使用 `data.displayUnits`、對應的 `*_unit` 和已轉換欄位，不要看到 raw `PowerWatts` 就在每個頁面各自換算。胎溫的共用 raw 顯示基準是華氏；要顯示攝氏時使用共用 helper 或明確的單位轉換。v1.8.4 的 `data.displayUnits` 只包含上述四種單位，獨立溫度偏好須檢查 host payload／config 的 `effectiveUnits.temperature`；不要假設所有 card 都已接入此欄位。
 
 ### 缺值、signed boost 與來源證據
 
@@ -74,7 +74,7 @@ coordinator 讀取 `window._currentHudConfig.effectiveUnits`，再依 speed、po
 
 啟用 smoothing 時，coordinator 將 sample 推入 `FrameInterpolator`，再由 RAF 以 `performance.now()` 取出 frame；關閉時直接隨收到的 sample 發送。連續數值與指定四輪陣列可插值，檔位、race state 等離散欄位保留最新值。預設最多外插到 alpha 1.25；超過 150ms 未收新樣本後回傳最新樣本，不等於停止 RAF 或將資料標為失聯。
 
-角度清單包含 `heading_deg` 與 raw `Yaw`，但 v1.8 兩者皆走 degree helper，而 raw `Yaw` 實際為 radians；維護時要注意這個現有單位差異，不應宣稱所有角度 wrap 都已正確。
+角度清單包含 `heading_deg` 與 raw `Yaw`，但 v1.8.4 兩者皆走 degree helper，而 raw `Yaw` 實際為 radians；維護時要注意這個現有單位差異，不應宣稱所有角度 wrap 都已正確。
 
 控制面板的 `enableSmoothing` 會切換 coordinator 的 frame smoothing。style 若要做自己的視覺平滑，應保存小型 state，在 render loop 中 lerp，並於 `hud:destroy` 清理；不要深拷貝整個 telemetry 或把每個 hook 都變成一個獨立 timer。
 
@@ -133,17 +133,17 @@ style 只有在內部 Canvas、字型或 layout 需要跟著最終 scale 做額�
 - card history 是否真的出現 update 間隔；持續重播的舊 frame 可能不會觸發間隔清理；
 - `onFrame` 是否執行 deep copy、建立 DOM 或呼叫昂貴 API。
 
-修改 shared core 後，至少做 syntax/test、連線中斷重連、切換 style、切換單位、Launch/Reload/Destroy 多次、全部 18 個內建 HUD（含 WIP） 的 smoke test。若改動 canonical 欄位，還要更新 [[HUD Telemetry Cards|HUD-Telemetry-Cards]] 與 [[HUD 樣式參考|HUD-Style-Reference]] 的相關欄位說明。
+修改 shared core 後，至少做 syntax/test、連線中斷重連、切換 style、切換單位、Launch/Reload/Destroy 多次、全部 32 個主儀表 HUD（含 WIP） 的 smoke test。若改動 canonical 欄位，還要更新 [[HUD Telemetry Cards|HUD-Telemetry-Cards]] 與 [[HUD 樣式參考|HUD-Style-Reference]] 的相關欄位說明。
 
 ## 來源檔案
 
-- [`shared/ws.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/shared/ws.js)
-- [`shared/coordinator.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/shared/coordinator.js)
-- [`shared/frame-interpolator.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/shared/frame-interpolator.js)
-- [`shared/hud-core.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/shared/hud-core.js)
-- [`shared/overlay-forwarding.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/shared/overlay-forwarding.js)
-- [`shared/overlay-dedupe.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/shared/overlay-dedupe.js)
-- [`hud_overlay/index.html`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/index.html)
+- [`shared/ws.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/shared/ws.js)
+- [`shared/coordinator.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/shared/coordinator.js)
+- [`shared/frame-interpolator.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/shared/frame-interpolator.js)
+- [`shared/hud-core.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/shared/hud-core.js)
+- [`shared/overlay-forwarding.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/shared/overlay-forwarding.js)
+- [`shared/overlay-dedupe.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/shared/overlay-dedupe.js)
+- [`hud_overlay/index.html`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/index.html)
 
 ## English
 
@@ -151,4 +151,4 @@ This page documents released v1.8. The host translates backend `hud:config` into
 
 ## 日本語
 
-本ページは公開済み v1.8 の契約です。host は `hud:config` を iframe の `config` に変換し、`hud:scale` は設定から計算した倍率（標準 global factor 0.75）を再適用します。`sourceTelemetry` は補間されていない原始 packet を保持します。旧 alias の補完値や継続する RAF を有効な新規データと見なさず、各スタイルが自身の timer／listener を明示的に解放してください。
+本ページはv1.8.4 ソース Tag の契約です。host は `hud:config` を iframe の `config` に変換し、`hud:scale` は設定から計算した倍率（標準 global factor 0.75）を再適用します。`sourceTelemetry` は補間されていない原始 packet を保持します。旧 alias の補完値や継続する RAF を有効な新規データと見なさず、各スタイルが自身の timer／listener を明示的に解放してください。

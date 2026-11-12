@@ -1,1 +1,1 @@
-FH6-HorizonTuner Wiki · 公開版 v1.8 / 43d0abb 基準（2026-10-16 核對）· EV/CVT 驗收限制請見 [[調校工作台|Tuning-Workbench]] · [Repository](https://github.com/eddie772tw/FH6-HorizonTuner) · [Release v1.8](https://github.com/eddie772tw/FH6-HorizonTuner/releases/tag/v1.8)
+FH6-HorizonTuner Wiki · v1.8.4 Tag / runtime 11.45.26（2026-11-12）· [[版本變更|Release-Notes-v1.8.4]] · [下載與 OTA 狀態](https://github.com/eddie772tw/FH6-HorizonTuner/releases) · EV/CVT 限制請見 [[調校工作台|Tuning-Workbench]]

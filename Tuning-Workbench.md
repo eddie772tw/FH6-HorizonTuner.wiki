@@ -1,6 +1,6 @@
 # Tuning Workbench：四階段調校工作台
 
-本頁對照 [v1.8](https://github.com/eddie772tw/FH6-HorizonTuner/releases/tag/v1.8)。Full 的 Tune 工作區使用四階段工作流；舊版五步驟的「齒比 → 底盤 → 胎壓 → Step 5 診斷」順序已不適用。
+本頁對照 [v1.8.4](https://github.com/eddie772tw/FH6-HorizonTuner/tree/v1.8.4)。Full 的 Tune 工作區使用四階段工作流；舊版五步驟的「齒比 → 底盤 → 胎壓 → Step 5 診斷」順序已不適用。
 
 ## 開始前
 
@@ -25,11 +25,17 @@ ICE 使用實際引擎觀測與合格的 moving-sweep 證據建立動力帶；AE
 
 EV 走獨立的動力證據／逐檔流程，保留車輛與設定來源，不以 ICE RPM sweep 替代。EV Beta 的實作與回放測試不等於真實原生 EV 的端到端遊戲驗收；本 Wiki 不宣稱後者已通過。
 
+### 終傳齒比平衡
+
+延續 v1.8.3，Step 3 提供終傳比拉桿、數值輸入與重設，在取位誤差範圍內重配每檔齒比。僅開放目前具合格推薦、4–10 檔、完整可調的 ICE 離散檔位變速箱；使用者須輸入自己在遊戲中觀察到的終傳及各檔範圍與 0.01 步進。EV、CVT、固定或僅終傳可調變速箱不開放此入口。
+
+v1.8.4 強化次要齒比分配、飽和範圍與檔距上下限的防護；不合法的重配不會逐檔強制裁切成推薦。重配不保證遊戲加速時間或換檔表現相同。詳見 [正式數值契約](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/tuning/ratio-balance-v1.md)。
+
 ### CVT 的目前限制
 
-v1.8 發行標題包含 EV/CVT Beta，但 CVT 是 foundation：選擇變速箱能力、原始 capture、來源與連續性資格、保存及重播。
+CVT 目前仍是 foundation：選擇變速箱能力、原始 capture、來源與連續性資格、保存及重播。
 
-| 能力 | v1.8 行為 |
+| 能力 | v1.8.4 行為 |
 | --- | --- |
 | unknown / 未提供 | 需要先確認遊戲可見能力 |
 | fixed | 不支援調整 |
@@ -37,7 +43,7 @@ v1.8 發行標題包含 EV/CVT Beta，但 CVT 是 foundation：選擇變速箱�
 | simulated-gears | 尚需另一個實車驗證切片 |
 | EV + CVT | 目前不支援此組合 |
 
-`captureStatus: qualified` 不表示 CVT 物理已校準；`ratioPreview`、`gearing`、`recommendation` 仍為 null，`measuredEngine`、`gearingAvailable` 為 false。沒有可套用推薦，不要以 legacy solver 繞過限制。詳見 [CVT 契約](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/tuning/cvt-foundation.md)。
+`captureStatus: qualified` 不表示 CVT 物理已校準；`ratioPreview`、`gearing`、`recommendation` 仍為 null，`measuredEngine`、`gearingAvailable` 為 false。沒有可套用推薦，不要以 legacy solver 繞過限制。詳見 [CVT 契約](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/tuning/cvt-foundation.md)。
 
 ## Step 4：Setup verification
 
@@ -55,12 +61,12 @@ Developer View 是實驗性輸入／輸出與 capture 工具。未完整記錄�
 
 車輛與目標 → 底盤／輪胎 → 合格動力觀測及齒比 → 遊戲內套用 → 驗證 run → A/B 比較 → 決策。
 
-來源：[工作流順序與 readiness](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/frontend/src/features/tuning/tuningWorkflow.ts)、[調校研究索引](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/tuning/README.md)。
+來源：[工作流順序與 readiness](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/frontend/src/features/tuning/tuningWorkflow.ts)、[調校研究索引](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/tuning/README.md)。
 
 ## English
 
-v1.8 uses four stages: Goal & Setup, Chassis & Tires, Engine data & gearing, and Setup verification. Rust owns recommendations and readiness. Step 4 requires qualified measured evidence and available gearing. EV uses its own evidence path; genuine native-EV end-to-end acceptance is not established here. CVT currently supports explicit selection, capture qualification and replay only: no solver, ratio preview or applicable recommendation. Legacy quick solvers must not bypass these restrictions.
+v1.8.4 uses four stages: Goal & Setup, Chassis & Tires, Engine data & gearing, and Setup verification. Rust owns recommendations and readiness. Step 4 requires qualified measured evidence and available gearing. EV uses its own evidence path; genuine native-EV end-to-end acceptance is not established here. CVT currently supports explicit selection, capture qualification and replay only: no solver, ratio preview or applicable recommendation. Legacy quick solvers must not bypass these restrictions.
 
 ## 日本語
 
-v1.8 は Goal & Setup、Chassis & Tires、Engine data & gearing、Setup verification の 4 段階です。推奨値と readiness は Rust が管理します。Step 4 には適格な実測証拠と利用可能なギア結果が必要です。EV は専用の証拠経路を使いますが、実車のエンドツーエンド検証完了を意味しません。CVT は明示選択、採取データ資格、保存／再生までで、solver、ratio preview、適用可能な推奨値は未提供です。
+v1.8.4 は Goal & Setup、Chassis & Tires、Engine data & gearing、Setup verification の 4 段階です。推奨値と readiness は Rust が管理します。Step 4 には適格な実測証拠と利用可能なギア結果が必要です。EV は専用の証拠経路を使いますが、実車のエンドツーエンド検証完了を意味しません。CVT は明示選択、採取データ資格、保存／再生までで、solver、ratio preview、適用可能な推奨値は未提供です。

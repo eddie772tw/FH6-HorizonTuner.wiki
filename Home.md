@@ -4,16 +4,18 @@ FH6-HorizonTuner 是《極限競速：地平線 6》的即時遙測分析、車�
 
 本 Wiki 以繁體中文為主要說明語言，並在各頁提供 English / 日本語的重點摘要。完整的程式碼、測試、技術研究與開發規範仍以 [GitHub Repository](https://github.com/eddie772tw/FH6-HorizonTuner) 為準。
 
-> 文件基準：2026-10-16 核對已發布 [v1.8](https://github.com/eddie772tw/FH6-HorizonTuner/releases/tag/v1.8)，tag 與當時 `main` 均為 `43d0abb2d7503ed93ff4294a7a3e17f89a103ca3`。本 Wiki 以此 release 為準；未來 main / PR 變更不會自動成為已發布功能。
-> v1.8 使用 Rust backend、MCP 與 Agent CLI，產品執行不需要 Python；Python 僅保留給選用維護／發行工具。歷史上的 v1.6.1 Rust/MCP Beta 與 PR #443 遷移狀態已不代表現況。
+> 文件基準：2026-11-12，v1.8.4 原始碼 Tag，runtime `11.45.26`。Tag 發布不等於安裝檔與 OTA 已發布；下載資產以 [GitHub Releases](https://github.com/eddie772tw/FH6-HorizonTuner/releases) 為準。完整變更見 [[v1.8.4 Release Note|Release-Notes-v1.8.4]]。
+> 產品使用 Rust backend、MCP 與 Agent CLI，不需要 Python；Python 僅用於選用維護／發行工具。
 
-## v1.8 更新重點
+## v1.8.4 更新重點
 
-- Race Analysis V2：自訂計時賽／漫遊路線、完整圈判定、原始與修剪後資料及匯出。
-- 四階段調校流程，由 Rust 統一產生建議與證據資格；EV 使用獨立動力證據。CVT 目前是選擇／採樣資格 foundation，尚無可套用 solver 或 ratio preview。
-- 新增 S2000 AP1、LFA、Skyline R34/NISMO MFD 與 Stack ST8100 HUD；新增 Swiss、Rhine Lab 主題系統。
-- Windows Full/Lite 與 Linux x86_64 Full no-HUD 產物已列於 v1.8 Release；Android Companion 仍為需原始碼建置的 Beta。
-- Release 的 EV/CVT Beta 標題不等於所有真實車種已完成驗收；原生 EV 實車端到端驗收與 CVT 實車校準仍不可宣稱通過。
+- 新增 NFS Underground 2、四款 Toyota 儀表及六款獨立轉速表；主儀表選單另有三款預設隱藏的 WIP。
+- HUD 設定分為主儀表、遙測卡片、一般、音響系統與輔助儀表；九款音響及五款輔助表頭可與主儀表並存。
+- 修正 R34 MFD 版面與獨立顯示開關、HUD 重啟狀態，以及即時圖表的標記與裁切。
+- 強化齒比重分配、底盤與驅動形式的邊界處理；延續 v1.8.3 的終傳比平衡功能。
+- Companion 新增主開關及 USB／ADB 控制；USB 預設關閉，手動掃描，停用主功能後既有 LAN 連線會被拒絕或中止。
+- Windows Full／Lite 與 Linux x86_64 Full no-HUD 的產物依 Release 流程發布；Android Companion 仍為 Beta，正式簽章 APK 與裝置驗收另行處理。
+- EV 真實車種端到端驗收與 CVT solver／ratio preview 的限制維持不變。
 
 ## 從這裡開始
 
@@ -53,11 +55,11 @@ FH6-HorizonTuner 是《極限競速：地平線 6》的即時遙測分析、車�
 
 ## English
 
-This Wiki targets published v1.8 (43d0abb), verified on 2026-10-16. It covers the Rust-only runtime, four-stage tuning workflow, Race Analysis V2, new HUDs and themes, and Windows / Linux Full no-HUD downloads. Android Companion remains a source-build Beta. EV native in-game acceptance is not established; CVT is an evidence foundation with no applicable gearing recommendation or ratio preview. Future main-only changes are not release features.
+This Wiki targets source tag v1.8.4, runtime 11.45.26, checked on 2026-11-12. Tag publication is separate from downloadable assets and OTA. It covers the Rust-only runtime, four-stage tuning workflow, Race Analysis V2, new HUDs and themes, and Windows / Linux Full no-HUD downloads. Android Companion remains a source-build Beta. EV native in-game acceptance is not established; CVT is an evidence foundation with no applicable gearing recommendation or ratio preview. Future main-only changes are not release features.
 
 ## 日本語
 
-本 Wiki は 2026-10-16 時点の公開済み v1.8（43d0abb）を基準とします。Rust runtime、4 段階調整、Race Analysis V2、新 HUD／テーマ、Windows と Linux Full no-HUD に対応します。Android Companion はソースビルドの Beta です。EV の実車エンドツーエンド検証完了は確認されておらず、CVT は証拠の資格判定までで、適用可能なギア推奨値や ratio preview はありません。未公開の main 変更とは区別します。
+本 Wiki は 2026-11-12 時点の v1.8.4 ソース Tag（runtime 11.45.26）を基準とします。インストーラーと OTA の公開状況は Releases を確認してください。Rust runtime、4 段階調整、Race Analysis V2、新 HUD／テーマ、Windows と Linux Full no-HUD に対応します。Android Companion はソースビルドの Beta です。EV の実車エンドツーエンド検証完了は確認されておらず、CVT は証拠の資格判定までで、適用可能なギア推奨値や ratio preview はありません。未公開の main 変更とは区別します。
 
 ## 其他入口
 

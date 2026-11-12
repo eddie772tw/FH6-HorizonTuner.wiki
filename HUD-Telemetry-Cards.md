@@ -1,6 +1,6 @@
 # HUD Telemetry Cards
 
-本頁以已發布的 v1.8 為準。Telemetry Cards 是所有 HUD 可共用的中央遙測 cluster。它不是某個 style 的私有畫面，而是由 launcher host 初始化一次，再隨 canonical telemetry 更新。使用者操作請看 [[HUD Overlay 總覽|HUD-Overlay]]；若要改卡片資料或版面，先閱讀 [[HUD Shared Core|HUD-Shared-Core]] 的事件與單位規則。
+本頁以v1.8.4 Tag 為準。Telemetry Cards 是所有 HUD 可共用的中央遙測 cluster。它不是某個 style 的私有畫面，而是由 launcher host 初始化一次，再隨 canonical telemetry 更新。使用者操作請看 [[HUD Overlay 總覽|HUD-Overlay]]；若要改卡片資料或版面，先閱讀 [[HUD Shared Core|HUD-Shared-Core]] 的事件與單位規則。
 
 ## 架構與掛載
 
@@ -104,7 +104,7 @@ G-Force card 使用 `accel_x/z`：橫向 `-X / 9.81`、縱向 `Z / 9.81`，不�
 
 ### 四角輪胎與懸吊
 
-`renderCorners()` 同時接受四輪 history、懸吊 min/max 和目前的顯示開關。懸吊 bar 是目前 normalized travel；波形是時間歷史；slip radar 使用 slip angle/ratio；胎溫色彩透過 `utils.js` 的溫度 helper。保留固定四輪結構，不要縮短陣列造成輪位對錯。v1.8 的 legacy corner renderer 對缺值仍可能補 0，且溫度單位讀取 `data.isMetric`／`is_metric`，沒有直接讀取獨立 `effectiveUnits.temperature`；不能把所有零值都當作有效測量，亦不能宣稱每張共用卡已完全支援獨立溫度偏好。
+`renderCorners()` 同時接受四輪 history、懸吊 min/max 和目前的顯示開關。懸吊 bar 是目前 normalized travel；波形是時間歷史；slip radar 使用 slip angle/ratio；胎溫色彩透過 `utils.js` 的溫度 helper。保留固定四輪結構，不要縮短陣列造成輪位對錯。v1.8.4 的 legacy corner renderer 對缺值仍可能補 0，且溫度單位讀取 `data.isMetric`／`is_metric`，沒有直接讀取獨立 `effectiveUnits.temperature`；不能把所有零值都當作有效測量，亦不能宣稱每張共用卡已完全支援獨立溫度偏好。
 
 ### 動力/扭力與踏板
 
@@ -114,7 +114,7 @@ manager 只在兩次「帶 data 的 update」相隔超過 1.5 秒時清空 histo
 
 ### Compass 與舊版地圖
 
-v1.8 共用卡片已使用 `compass.js`，不再包含 `live-map.js`、地圖背景、POI 或 `telemetryLiveMap*` 設定。Compass 優先讀 raw `Yaw`，其次 `yaw`，再由 `NormalizedYaw × π` 取得 radians，轉成 0–360°；不直接使用 canonical `heading_deg`。
+v1.8.4 共用卡片已使用 `compass.js`，不再包含 `live-map.js`、地圖背景、POI 或 `telemetryLiveMap*` 設定。Compass 優先讀 raw `Yaw`，其次 `yaw`，再由 `NormalizedYaw × π` 取得 radians，轉成 0–360°；不直接使用 canonical `heading_deg`。
 
 renderer 以 CSS 尺寸與 DPR 重新配置 backing bitmap，hidden／零尺寸時跳過繪圖；不要用前一張 bitmap 的大小反覆當成 layout 尺寸。它顯示方向，不提供道路、路線或 POI。
 
@@ -140,20 +140,20 @@ renderer 以 CSS 尺寸與 DPR 重新配置 backing bitmap，hidden／零尺寸�
 
 ## 來源檔案
 
-- [`shared/telemetry-cards.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/shared/telemetry-cards.js)
-- [`shared/telemetry-cards/manager.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/shared/telemetry-cards/manager.js)
-- [`shared/telemetry-cards/template.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/shared/telemetry-cards/template.js)
-- [`shared/telemetry-cards/g-radar.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/shared/telemetry-cards/g-radar.js)
-- [`shared/telemetry-cards/corner-card.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/shared/telemetry-cards/corner-card.js)
-- [`shared/telemetry-cards/pedal-wave.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/shared/telemetry-cards/pedal-wave.js)
-- [`shared/telemetry-cards/power-torque.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/shared/telemetry-cards/power-torque.js)
-- [`shared/telemetry-cards/compass.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/shared/telemetry-cards/compass.js)
-- [`frontend/src/features/overlay_control/hudConfig.ts`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/frontend/src/features/overlay_control/hudConfig.ts)
+- [`shared/telemetry-cards.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/shared/telemetry-cards.js)
+- [`shared/telemetry-cards/manager.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/shared/telemetry-cards/manager.js)
+- [`shared/telemetry-cards/template.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/shared/telemetry-cards/template.js)
+- [`shared/telemetry-cards/g-radar.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/shared/telemetry-cards/g-radar.js)
+- [`shared/telemetry-cards/corner-card.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/shared/telemetry-cards/corner-card.js)
+- [`shared/telemetry-cards/pedal-wave.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/shared/telemetry-cards/pedal-wave.js)
+- [`shared/telemetry-cards/power-torque.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/shared/telemetry-cards/power-torque.js)
+- [`shared/telemetry-cards/compass.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/shared/telemetry-cards/compass.js)
+- [`frontend/src/features/overlay_control/hudConfig.ts`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/frontend/src/features/overlay_control/hudConfig.ts)
 
 ## English
 
-v1.8 shared cards contain G-Force, four-corner suspension/tire displays, pedal and power/torque charts, and a tape compass. Live Map and its settings are no longer part of this contract. G-Force uses lateral −X and longitudinal Z. History cleanup only detects a gap between data-bearing manager updates, not UDP freshness; repeated interpolated frames can keep it alive. Legacy corner cards also have fallback and temperature-unit limitations described above.
+v1.8.4 shared cards contain G-Force, four-corner suspension/tire displays, pedal and power/torque charts, and a tape compass. Live Map and its settings are no longer part of this contract. G-Force uses lateral −X and longitudinal Z. History cleanup only detects a gap between data-bearing manager updates, not UDP freshness; repeated interpolated frames can keep it alive. Legacy corner cards also have fallback and temperature-unit limitations described above.
 
 ## 日本語
 
-v1.8 の共有カードは G-Force、4 輪のサスペンション／タイヤ、ペダル、パワー／トルク、帯状 Compass です。Live Map と関連設定は現行契約に含まれません。G-Force は横 −X／縦 Z を使用します。履歴消去は manager 更新間隔の検出であり、UDP の鮮度判定ではありません。旧 corner renderer の欠損値補完と温度単位の制限にも注意してください。
+v1.8.4 の共有カードは G-Force、4 輪のサスペンション／タイヤ、ペダル、パワー／トルク、帯状 Compass です。Live Map と関連設定は現行契約に含まれません。G-Force は横 −X／縦 Z を使用します。履歴消去は manager 更新間隔の検出であり、UDP の鮮度判定ではありません。旧 corner renderer の欠損値補完と温度単位の制限にも注意してください。

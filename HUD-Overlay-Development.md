@@ -2,9 +2,9 @@
 
 本頁是 HUD Overlay 的實作入口，適合要新增樣式、修改既有樣式、接入音訊/媒體或調整 60Hz 渲染的人員。使用者操作請先看 [[HUD Overlay 總覽|HUD-Overlay]]；共用資料與卡片契約則分別看 [[HUD Shared Core|HUD-Shared-Core]]、[[HUD Telemetry Cards|HUD-Telemetry-Cards]]。
 
-完整原始規格仍保留在 Repository 的 [`hud_overlay/HUD_DEVELOPMENT_GUIDE.md`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/HUD_DEVELOPMENT_GUIDE.md)。本 Wiki 頁面將它整理成實際開發時的決策順序，並以已發布的 v1.8（`43d0abb`）實作為準；Repository 指引中的舊敘述仍須對照固定版本程式。
+完整原始規格仍保留在 Repository 的 [`hud_overlay/HUD_DEVELOPMENT_GUIDE.md`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/HUD_DEVELOPMENT_GUIDE.md)。本 Wiki 頁面將它整理成實際開發時的決策順序，並以 v1.8.4 Tag（runtime `11.45.26`）實作為準；Repository 指引中的舊敘述仍須對照固定版本程式。
 
-> v1.8 的產品 backend、MCP 與 Agent CLI 使用 Rust；Python 不再是產品 backend runtime。舊版 PR #443 尚未合併的說明已不適用。
+> v1.8.4 的產品 backend、MCP 與 Agent CLI 使用 Rust；Python 不再是產品 backend runtime。舊版 PR #443 尚未合併的說明已不適用。
 
 ## 1. 先理解資料流
 
@@ -125,7 +125,7 @@ Backend 的 `/api/hud/styles` 會掃描內建 `/hud` 與使用者 `/hud_user` �
 | S650 垂直偏移 | `s650HmiOffsetY` | 由 HMI outer container 消費 |
 | VFD VU 位置 | `vfdVuOffset` | VFD 會讀取並套用 |
 | VFD audio 位置 | `vfdAudioOffset` | 設定欄位存在，但目前 VFD renderer 尚未消費 |
-| Classic JDM | `classicJdmTachStyle`、`classicJdmAux1/2` 等 | TRD／Defi、三聯錶與主題；油溫／油壓 fallback 限制見樣式頁 |
+| Classic JDM | `classicJdmTachStyle`、`classicJdmAux1/2` 等 | TRD／Defi、三聯錶與主題；共用數值來源與替代顯示限制見樣式頁 |
 | LFA 展開 | `lfaManualExpand`、`lfaAutoExpand` | 手動或依已確認比賽／有效媒體展開 |
 | R34 MFD | `r34MfdMode`、`r34ShowCluster`、`r34Lighting` | 五頁、四錶顯隱與日夜 |
 | ST8100 | 專屬 `StackSt8100Settings` | 盤面／量程、LCD 欄位、三組警示 |
@@ -223,7 +223,7 @@ Core 的 `hud:destroy` 會清空 body 及該 window 的 cards，但沒有通用 
 
 純文件維護以 `git diff --check` 與固定版本來源路徑檢查驗證，不需聲稱執行程式測試。實作／UI 變更則依專案分流執行前端測試與必要的 browser／native 驗收；合成 browser 截圖不等同 Windows click-through 或真實遊戲驗收。
 
-若只新增單一樣式，優先只改 `hud_overlay/<style>/` 與 `author.json`。若要改 `HUDCore`、coordinator、訊息名稱或卡片設定，必須同步檢查所有 18 個內建 package（含 3 個 WIP）、launcher、Overlay control、測試與本 Wiki 的契約頁。變更前先讀 [[HUD Shared Core|HUD-Shared-Core]] 和 [[HUD Telemetry Cards|HUD-Telemetry-Cards]]，變更後再更新 [[HUD 樣式參考|HUD-Style-Reference]] 的特殊設定與限制。
+若只新增單一樣式，優先只改 `hud_overlay/<style>/` 與 `author.json`。若要改 `HUDCore`、coordinator、訊息名稱或卡片設定，必須同步檢查所有 32 個主儀表 package（含 3 個 WIP）、launcher、Overlay control、測試與本 Wiki 的契約頁。變更前先讀 [[HUD Shared Core|HUD-Shared-Core]] 和 [[HUD Telemetry Cards|HUD-Telemetry-Cards]]，變更後再更新 [[HUD 樣式參考|HUD-Style-Reference]] 的特殊設定與限制。
 
 ## English
 

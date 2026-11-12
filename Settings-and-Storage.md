@@ -66,6 +66,14 @@ MCP 設定卡可以：
 
 完整設定見 [[MCP Integration|MCP-Integration]]。若 Release Build 使用 dynamic port，請以設定卡顯示的 URL 為準。
 
+## Companion 與 USB／ADB
+
+Companion 主開關預設開啟，USB／ADB 預設關閉。使用 LAN QR 配對不需要啟用 USB；QR 內包含實際 LAN port，不要把 localhost MCP port 當成 LAN 入口。
+
+需要 USB 時，先開啟 Companion 與 USB 開關，再手動重新整理裝置、完成 Android USB 偵錯授權並連線。設定頁不會自動掃描裝置；停止 ADB 按鈕可主動停止伺服器。關閉主開關後，既有 LAN HTTP 存取被拒絕、WebSocket 中止；關閉 USB 或主功能時，後端會嘗試清理曾啟用的 ADB。Windows 實際行程清理與裝置體驗仍需原生驗證。
+
+Android 仍為 Beta，PR #648 的原生頁面與儀表快取尚未合併，不屬於 v1.8.4。詳見 [Companion 指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/companion/README.md)。
+
 ## Updates
 
 Tauri Release Build 支援：
@@ -107,7 +115,7 @@ logs/
 
 若目錄不可寫，Release Build 會使用 AppData fallback。刪除或搬移 EXE 前，請先備份需要保留的設定、Session、tuning 與自訂 HUD。
 
-Linux 使用 Tauri app_data_dir，不寫入唯讀 AppImage mount。請依 [跨平台指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/guides/cross-platform-release.md) 找到資料目錄。Windows 的 EXE／AppData 說明不適用於 Linux。
+Linux 使用 Tauri app_data_dir，不寫入唯讀 AppImage mount。請依 [跨平台指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/guides/cross-platform-release.md) 找到資料目錄。Windows 的 EXE／AppData 說明不適用於 Linux。
 
 ## English
 

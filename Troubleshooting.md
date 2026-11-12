@@ -5,7 +5,7 @@
 ## 程式無法啟動
 
 - 確認使用的是與作業系統相符的 Full/Lite Installer 或 Portable 版本。
-- Portable 版請保留 EXE、sidecar 與相關資料夾的相對位置；不要只複製主 EXE。
+- Portable EXE 已嵌入 sidecar，不需另外下載；搬移前先備份旁邊的設定、Session 與自訂 HUD。
 - 若 Windows SmartScreen 或防毒軟體攔截，先確認檔案來自官方 GitHub Release，再依組織政策處理解除封鎖。
 - 若視窗出現後立即消失，保留 `logs/`、版本號與 Windows Event Viewer 記錄，不要先刪除資料目錄。
 - 更新失敗時，先重新啟動程式並從 GitHub Releases 下載對應 Full/Lite 版本；不要混用兩種 manifest 或手動替換 updater public key。
@@ -15,7 +15,7 @@
 依序檢查：
 
 1. 遊戲中的 Data Out 是否啟用。
-2. IP 是否為 `127.0.0.1`。
+2. 同機時 IP 是否為 `127.0.0.1`；跨機時是否為接收電腦的 LAN IP。
 3. 遊戲 Data Out port 是否與 Settings → Telemetry Port 相同，預設為 `8000`。
 4. 遊戲是否已進入會產生有效行駛資料的狀態，而不是停在主選單。
 5. Dashboard 是否顯示 backend ready，而不是只看 HUD 視窗是否開啟。
@@ -53,7 +53,7 @@
 ## Tuning 建議不合理或不能套用
 
 - 確認 Step 1 的車輛、驅動形式、胎種、引擎與改裝輸入正確。
-- v1.8 為四階段：Step 2 底盤／輪胎、Step 3 動力觀測／齒比、Step 4 驗證。Step 4 需要合格證據及可用齒比，不能只靠走過頁面解鎖。
+- v1.8.4 為四階段：Step 2 底盤／輪胎、Step 3 動力觀測／齒比、Step 4 驗證。Step 4 需要合格證據及可用齒比，不能只靠走過頁面解鎖。
 - Developer Tuning View 的 solver、slider mapping 與 priors 是校準中的輔助資料，不等於已驗證的 production constants。
 - CVT qualified 只代表 capture 資格，solver 與 ratio preview 尚未提供；不要使用 legacy solver 繞過。EV 的回放測試也不是實車端到端驗收。
 - 一次只採用少量建議，再回到遊戲測試。
@@ -65,7 +65,7 @@
 ## 畫面卡頓或更新延遲
 
 - 先分辨是整體 FPS 下降、HUD 繪製成本高，還是 telemetry timestamp 停止更新。
-- 關閉不需要的 HUD cards、Live Map、音訊 visualizer 或高頻效果，再比較結果。
+- 關閉不需要的 HUD cards、音訊 visualizer 或高頻效果，再比較結果。
 - 不要同時讓多個外部工具各自建立 telemetry listener；需要轉發時使用單一 raw forwarding 路徑。
 - 避免在遊戲、Dashboard、HUD 與錄製都處於最高負載時做效能判斷。
 - 若只有歷史分析很慢，先縮小時間窗口或降低採樣點數；這不代表 live telemetry 一定故障。

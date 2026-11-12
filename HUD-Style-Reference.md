@@ -1,14 +1,24 @@
 # HUD 樣式參考
 
-本頁對照已發布的 v1.8：原始碼有 18 個 HUD package，其中 `cyberpunk_hud`、`fh5_arc`、`motec_gt3` 是預設隱藏的 WIP，可在進階設定開啟 `Show WIP Gauges`。選單不是靠固定清單，而是由 `/api/hud/styles` 動態掃描有效的 `index.html`；本頁的 Style ID 是 package/discovery 名稱。共用啟動、元素、縮放、音訊/媒體與 package 部署方式請看 [[HUD Overlay 總覽|HUD-Overlay]] 和 [[HUD 開發指引|HUD-Overlay-Development]]。
+本頁對照 v1.8.4 Tag：原始碼有 32 個主儀表 package，其中 `cyberpunk_hud`、`fh5_arc`、`motec_gt3` 是預設隱藏的 WIP，可在主儀表分頁開啟 `Show WIP Gauges`。選單不是靠固定清單，而是由 `/api/hud/styles` 動態掃描有效的 `index.html`；本頁的 Style ID 是 package/discovery 名稱。共用啟動、元素、縮放、音訊/媒體與 package 部署方式請看 [[HUD Overlay 總覽|HUD-Overlay]] 和 [[HUD 開發指引|HUD-Overlay-Development]]。
 
 ## 快速選擇
+
+v1.8.4 的主儀表選單共有 32 種（含三款 WIP），其中一般可見 29 種。`audio_head`、`auxiliary_gauges` 與手把卡片為獨立元素；四款 deferred 模組即使開啟 WIP 也不顯示。舊樣式的技術說明列於下方，新增系列參閱：
+
+| 系列 | Style ID／內容 | 圖集與操作 |
+| --- | --- | --- |
+| NFS Underground 2 | `nfsu2`，盤面選擇及雙指針 | [設定與圖集](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/hud/nfsu2-settings.md) |
+| Toyota Classic | `supra_trd`、`soarer_z20`、`chaser_jzx100`、`altezza_trd` | [四款圖集](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/hud/toyota-classic-screenshots/README.md) |
+| 獨立轉速表 | `autometer_sportcom`、`greddy_trust`、`blitz_racing_meter`、`defi_advance`、`datsun_z_classic`、`datsun_z_modern` | [六款圖集](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/hud/tachometers-screenshots/README.md) |
+| v1.8.2 車款 | `mclaren_720s`、`bmw_idrive7`、`ford_gt` | 主儀表選單 |
+| 獨立音響／輔助儀表 | 九款音響、五款輔助表頭，不占主儀表選項 | [[HUD 總覽|HUD-Overlay]] |
 
 | Style ID | 顯示名稱 | 主要定位 | 特別設定/注意 |
 | --- | --- | --- | --- |
 | `advanced` | Advanced Racing Arc | 高資訊密度競賽弧形錶 | 動態 redline、lockup、power/torque、boost |
 | `ap1_rev_arc` | AP1 Rev Arc · S2000 | 琥珀 LCD、密集弧形 RPM 帶 | BOOST/VAC 保留負值；缺訊號不補假讀值 |
-| `classic_jdm` | Classic JDM Arcade | TRD／Defi 主錶與三聯錶 | 油溫／油壓選項有固定 fallback，不能當真實遊戲資料 |
+| `classic_jdm` | Classic JDM Arcade | TRD／Defi 主錶與三聯錶 | 共用油壓估計與胎溫替代來源，不是真實引擎量測 |
 | `cyberpunk_hud` | Cyberpunk 2077 Quadra (WIP) | 工業模組／琥珀分段概念儀表 | WIP；不是原作儀表精確復刻 |
 | `drift` | Drift HUD | 漂移角度、流暢度與風險 | 固定 Drift layout；沒有解析度 preset |
 | `fh5_arc` | Forza Horizon 5 (WIP) | 緊湊 RPM 弧錶與踏板 | WIP；預設隱藏 |
@@ -39,7 +49,7 @@
 
 ### 使用與設定
 
-在版面／進階設定開啟或關閉 gauge、RPM、speed、gear、power/torque、boost、wheel lockup、motion effect。調整 `glowIntensity` 和 custom color 時，主錶與 DOM readout 應同步。沒有額外 style-specific 設定；若想隱藏中央 cluster，使用共用 Telemetry Cards 開關。
+在主儀表與遙測卡片分頁設定 gauge、RPM、speed、gear、power/torque、boost、wheel lockup 與 motion effect。調整 `glowIntensity` 和 custom color 時，主錶與 DOM readout 應同步。沒有額外 style-specific 設定；若想隱藏中央 cluster，使用共用 Telemetry Cards 開關。
 
 ### 維護注意
 
@@ -240,7 +250,7 @@ Retro VFD 數字/segment 風格儀表，提供速度、RPM、檔位、Boost/EV r
 
 ### 維護注意
 
-不要用 coordinator 截負或補零的 boost aliases 覆蓋原始缺值／負值。詳見 [AP1 契約](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/hud/ap1-rev-arc.md)。
+不要用 coordinator 截負或補零的 boost aliases 覆蓋原始缺值／負值。詳見 [AP1 契約](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/hud/ap1-rev-arc.md)。
 
 ## `classic_jdm` — Classic JDM Arcade
 
@@ -254,11 +264,11 @@ Retro VFD 數字/segment 風格儀表，提供速度、RPM、檔位、Boost/EV r
 
 ### 使用與設定
 
-`classicJdmTachStyle` 選 `trd`／`defi`；`classicJdmShowTriple` 控制三聯錶；`classicJdmAux1/2` 選胎溫、懸吊、滑移等來源；`classicJdmDefiTheme` 選 `amber`／`white`。
+`classicJdmTachStyle` 選 `trd`／`defi`；`classicJdmShowTriple` 控制三聯錶；`classicJdmAux1/2` 選胎溫、懸吊、滑移等來源；油壓／油溫／水溫的共用來源與估計邊界見 [獨立元素契約](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/hud-independent-elements.md)；`classicJdmDefiTheme` 選 `amber`／`white`。
 
 ### 維護注意
 
-v1.8 選單仍保留 `oil_temp`／`oil_press`。模型缺值時使用固定 90°C／4.5 bar fallback，這些不是遊戲量測值；日常使用應選可由實際遙測提供的欄位，不得把油溫／油壓畫面當作真實車況。
+v1.8.4 選單仍保留 `oil_temp`／`oil_press`。模型缺值時使用固定 90°C／4.5 bar fallback，這些不是遊戲量測值；日常使用應選可由實際遙測提供的欄位，不得把油溫／油壓畫面當作真實車況。
 
 ## `cyberpunk_hud`、`fh5_arc`、`motec_gt3` — WIP 樣式
 
@@ -296,7 +306,7 @@ LFA-inspired 中央金屬圓環、速度／檔位／RPM，側錶顯示四輪平�
 
 ### 維護注意
 
-媒體僅讀取，不提供播放控制；進度取 provider 回報值。檢查手動／自動、比賽接管、媒體消失與 UDP 停止等組合。詳見 [LFA 契約](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/hud/lfa-center-ring.md)；文件中的歷史驗收紀錄不代表當前 Windows／遊戲實機驗收。
+媒體僅讀取，不提供播放控制；進度取 provider 回報值。檢查手動／自動、比賽接管、媒體消失與 UDP 停止等組合。詳見 [LFA 契約](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/hud/lfa-center-ring.md)；文件中的歷史驗收紀錄不代表當前 Windows／遊戲實機驗收。
 
 ## `r34_mfd` — Skyline R34 MFD
 
@@ -314,7 +324,7 @@ R34-inspired 雙主錶與胎溫／增壓子錶，搭配獨立 MFD：`single`、`
 
 ### 維護注意
 
-不得把類比固定 kmh 誤改成全域單位，亦不得把缺失油壓／水溫等換成假資料。詳見 [R34 契約](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/hud/r34-mfd.md)。
+不得把類比固定 kmh 誤改成全域單位，亦不得把缺失油壓／水溫等換成假資料。詳見 [R34 契約](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/hud/r34-mfd.md)。
 
 ## `stack_st8100` — Stack ST8100 Inspired
 
@@ -332,7 +342,7 @@ config、source model、monitor、scheduler、dot font、renderer 與 controller
 
 ### 維護注意
 
-單位切換不能改變已保存的 canonical 警示門檻；警示、即時頁與圈速 popup 必須維持有界優先序。詳見 [ST8100 契約](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/hud/stack-st8100.md)。
+單位切換不能改變已保存的 canonical 警示門檻；警示、即時頁與圈速 popup 必須維持有界優先序。詳見 [ST8100 契約](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/hud/stack-st8100.md)。
 
 ## 共用設定快速參考
 
@@ -357,22 +367,22 @@ config、source model、monitor、scheduler、dot font、renderer 與 controller
 
 ## 來源檔案
 
-- [`hud_overlay/HUD_DEVELOPMENT_GUIDE.md`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/HUD_DEVELOPMENT_GUIDE.md)
-- [`frontend/src/features/overlay_control/hudStyleScanner.ts`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/frontend/src/features/overlay_control/hudStyleScanner.ts)
-- [`hudConfig.ts`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/frontend/src/features/overlay_control/hudConfig.ts)
-- [`advanced/index.html`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/advanced/index.html)
-- [`drift/index.html`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/drift/index.html)
-- [`s650_hmi/assets/s650_contract.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/s650_hmi/assets/s650_contract.js)
-- [`s650_hmi/assets/s650_renderer.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/s650_hmi/assets/s650_renderer.js)
-- [`vfd/index.html`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/vfd/index.html)
-- [`Classic JDM model`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/classic_jdm/classic-jdm-model.js)
-- [`S650 settings`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/frontend/src/features/overlay_control/s650/config.ts)
-- [`Stack ST8100 settings`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/frontend/src/features/overlay_control/stack_st8100/config.ts)
+- [`hud_overlay/HUD_DEVELOPMENT_GUIDE.md`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/HUD_DEVELOPMENT_GUIDE.md)
+- [`frontend/src/features/overlay_control/hudStyleScanner.ts`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/frontend/src/features/overlay_control/hudStyleScanner.ts)
+- [`hudConfig.ts`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/frontend/src/features/overlay_control/hudConfig.ts)
+- [`advanced/index.html`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/advanced/index.html)
+- [`drift/index.html`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/drift/index.html)
+- [`s650_hmi/assets/s650_contract.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/s650_hmi/assets/s650_contract.js)
+- [`s650_hmi/assets/s650_renderer.js`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/s650_hmi/assets/s650_renderer.js)
+- [`vfd/index.html`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/vfd/index.html)
+- [`Classic JDM model`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/classic_jdm/classic-jdm-model.js)
+- [`S650 settings`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/frontend/src/features/overlay_control/s650/config.ts)
+- [`Stack ST8100 settings`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/frontend/src/features/overlay_control/stack_st8100/config.ts)
 
 ## English
 
-This reference targets released v1.8: 18 packages, including three WIP styles hidden by default. It covers the AP1, Classic JDM, LFA, R34 and ST8100 additions, plus shared controls and implementation boundaries. Important exceptions: R34's analog speedometer stays in kmh; ST8100's shift light uses a percentage of raw engine maximum RPM; Classic JDM oil options contain fixed fallback values and are not verified telemetry. S650 now includes a read-only music widget. VFD still consumes `vfdVuOffset`, while `vfdAudioOffset` is not wired into its renderer.
+This reference targets source tag v1.8.4: 32 main-gauge styles, including three WIP styles hidden by default. It covers the AP1, Classic JDM, LFA, R34 and ST8100 additions, plus shared controls and implementation boundaries. Important exceptions: R34's analog speedometer stays in kmh; ST8100's shift light uses a percentage of raw engine maximum RPM; Shared oil-pressure estimates and tire-temperature substitutes are not engine sensor measurements. S650 now includes a read-only music widget. VFD still consumes `vfdVuOffset`, while `vfdAudioOffset` is not wired into its renderer.
 
 ## 日本語
 
-本ページは公開済み v1.8 の 18 package を対象とし、通常非表示の WIP 3 種を含みます。AP1、Classic JDM、LFA、R34、ST8100 と共通設定を説明します。R34 のアナログ速度計は kmh 固定、ST8100 のシフト灯は実際の最大 RPM に対する割合を使用します。Classic JDM の油温／油圧には固定 fallback があり、実測値として扱えません。S650 は読み取り専用 music widget に対応し、VFD の `vfdAudioOffset` はまだ描画に接続されていません。
+本ページはv1.8.4 ソース Tag の 32 main-gauge package を対象とし、通常非表示の WIP 3 種を含みます。AP1、Classic JDM、LFA、R34、ST8100 と共通設定を説明します。R34 のアナログ速度計は kmh 固定、ST8100 のシフト灯は実際の最大 RPM に対する割合を使用します。共通の油圧推定とタイヤ温度の代替値は、エンジンセンサーの実測値ではありません。S650 は読み取り専用 music widget に対応し、VFD の `vfdAudioOffset` はまだ描画に接続されていません。

@@ -4,7 +4,7 @@
 
 ## 1. 選擇下載版本
 
-請從 [v1.8 Release](https://github.com/eddie772tw/FH6-HorizonTuner/releases/tag/v1.8) 下載與用途相符的檔案：
+本頁功能基準為 v1.8.4 Tag（runtime `11.45.26`）。請從 [GitHub Releases](https://github.com/eddie772tw/FH6-HorizonTuner/releases) 選擇已附上資產的版本；Tag 本身不提供安裝檔。依用途選擇以下產物：
 
 | Release artifact | 適用情境 |
 | --- | --- |
@@ -33,13 +33,13 @@ Full 與 Lite Installer 是彼此獨立的選項，不需要先安裝另一個�
 2. 建議不要放在需要系統管理員權限的目錄。
 3. 直接執行 Full 或 Lite Portable EXE。
 
-v1.8 使用 Rust backend、MCP 與 Agent CLI，產品執行不需要 Python；Python 僅保留給選用維護／發行工具。 設定、Session、tuning 與自訂 HUD 請先備份再升級。
+v1.8.4 使用 Rust backend、MCP 與 Agent CLI，產品執行不需要 Python；Python 僅保留給選用維護／發行工具。 設定、Session、tuning 與自訂 HUD 請先備份再升級。
 
 ### Linux 與 Android
 
-Linux AppImage 需相容 WebKitGTK／GTK 與圖形環境；可使用 FUSE 或 AppImage extraction 模式。只提供 x86_64 Full no-HUD，不提供 macOS、Linux ARM、DEB/RPM 或 Linux Lite。安裝與資料路徑請看 [跨平台指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/guides/cross-platform-release.md)。
+Linux AppImage 需相容 WebKitGTK／GTK 與圖形環境；可使用 FUSE 或 AppImage extraction 模式。只提供 x86_64 Full no-HUD，不提供 macOS、Linux ARM、DEB/RPM 或 Linux Lite。安裝與資料路徑請看 [跨平台指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/guides/cross-platform-release.md)。
 
-Android Companion 為 Beta，v1.8 Release 沒有 APK，需依 [Companion 指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/companion/README.md) 從原始碼建置。它透過 LAN 配對或 USB/ADB 使用主機資料，不取代主機 backend；原生主題／裝置驗收限制仍保留。
+Android Companion 為 Beta，正式簽章 APK 的交付狀態以 Release 資產為準；需自行建置時依 [Companion 指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/companion/README.md) 從原始碼建置。它透過 LAN 配對或 USB/ADB 使用主機資料，不取代主機 backend；原生主題／裝置驗收限制仍保留。
 
 ## 3. 在遊戲中開啟 Data Out
 
@@ -117,8 +117,8 @@ Lite 與 Full 共用 telemetry/backend 生命週期和 HUD 能力，適合只需
 
 ## English
 
-Use the published v1.8 Windows Full/Lite installers or portable executables, or Linux x86_64 Full no-HUD AppImage. Android Companion is source-build Beta; no APK is attached to v1.8. Enable Data Out to the receiving host on UDP 8000 (127.0.0.1 only on the same computer). The product runtime is Rust and requires no Python. Full has Live, Tune, Sessions and HUD workspaces; Lite has Live and HUD. Settings is in the app menu; update controls are inside Settings. Use the actual HTTP/MCP port shown by the app.
+Use the v1.8.4 source tag Windows Full/Lite installers or portable executables, or Linux x86_64 Full no-HUD AppImage. Android Companion is source-build Beta; no APK is attached to v1.8. Enable Data Out to the receiving host on UDP 8000 (127.0.0.1 only on the same computer). The product runtime is Rust and requires no Python. Full has Live, Tune, Sessions and HUD workspaces; Lite has Live and HUD. Settings is in the app menu; update controls are inside Settings. Use the actual HTTP/MCP port shown by the app.
 
 ## 日本語
 
-v1.8 は Windows Full/Lite と Linux x86_64 Full no-HUD AppImage を提供します。Android Companion はソースビルド Beta で APK は同梱されません。Data Out の送信先は受信 PC、UDP 8000 です。同一 PC の場合だけ 127.0.0.1 を使用します。Rust runtime に Python は不要です。Full は Live/Tune/Sessions/HUD、Lite は Live/HUD を持ち、設定はアプリメニューから開きます。
+v1.8.4 はソース Tag です。Windows Full/Lite と Linux Full no-HUD の公開済み資産は Releases で確認してください。Android Companion は Beta で、正式署名 APK の提供状況は別途確認が必要です。Data Out の送信先は受信 PC、UDP 8000 です。同一 PC の場合だけ 127.0.0.1 を使用します。Rust runtime に Python は不要です。Full は Live/Tune/Sessions/HUD、Lite は Live/HUD を持ち、設定はアプリメニューから開きます。

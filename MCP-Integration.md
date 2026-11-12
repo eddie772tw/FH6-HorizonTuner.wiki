@@ -1,6 +1,6 @@
 # MCP Integration：連接 AI 工具
 
-FH6-HorizonTuner v1.8 提供 localhost、read-only 的 Streamable HTTP MCP endpoint。v1.8 使用 Rust backend、MCP 與 Agent CLI，產品執行不需要 Python；Python 僅保留給選用維護／發行工具。MCP 與 telemetry listener 共用同一 backend process。
+FH6-HorizonTuner v1.8.4 提供 localhost、read-only 的 Streamable HTTP MCP endpoint。v1.8.4 使用 Rust backend、MCP 與 Agent CLI，產品執行不需要 Python；Python 僅保留給選用維護／發行工具。MCP 與 telemetry listener 共用同一 backend process。
 
 ## 使用前條件
 
@@ -49,7 +49,7 @@ codex mcp get fh6-horizon-tuner
 
 ## 可以查詢什麼
 
-v1.8 registry 提供 27 個 read-only tools，分為：
+v1.8.4 registry 提供 27 個 read-only tools，分為：
 
 | 類別 | 能查詢的內容 |
 | --- | --- |
@@ -108,16 +108,16 @@ fh6://tuning/{car}/{save}
 
 ## 正式調校與 Agent CLI
 
-桌面等價的建議使用 `calculate_tuning_workflow`。完整 profile、goal、season、車輛身份與合格證據都必須符合 Rust 契約；僅有最大馬力／扭力不代表量測已就緒。v1.8 workflow 支援 `tuning-workflow-result/v2` 並相容歷史 v1；CVT 的 qualified 只是資料資格，沒有可套用齒比建議。
+桌面等價的建議使用 `calculate_tuning_workflow`。完整 profile、goal、season、車輛身份與合格證據都必須符合 Rust 契約；僅有最大馬力／扭力不代表量測已就緒。v1.8.4 workflow 支援 `tuning-workflow-result/v2` 並相容歷史 v1；CVT 的 qualified 只是資料資格，沒有可套用齒比建議。
 
-`run_dev_tuning_solver`、`run_gearing_solver` 是 legacy／開發相容入口，不能取代正式工作流。CLI 可從 repository 執行 `fh6-agent.bat`，或以 Cargo 建置 `fh6-agent`；v1.8 Release assets 沒有獨立 CLI 下載檔，不要把 sidecar 當成 CLI。
+`run_dev_tuning_solver`、`run_gearing_solver` 是 legacy／開發相容入口，不能取代正式工作流。CLI 可從 repository 執行 `fh6-agent.bat`，或以 Cargo 建置 `fh6-agent`；CLI 的建置入口獨立於桌面安裝檔，不要把 sidecar 當成 CLI。
 
 ```powershell
 .\fh6-agent.bat status --json
 .\fh6-agent.bat solve workflow --args-file request.json --data-dir <dir> --json
 ```
 
-request.json 請依 [CLI 指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/guides/agent-cli-guide.md) 與 [CVT 契約](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/tuning/cvt-foundation.md) 準備。MCP 的 read-only 邊界與 CLI 可寫入 preset 的能力不同，不要混用授權。
+request.json 請依 [CLI 指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/guides/agent-cli-guide.md) 與 [CVT 契約](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/tuning/cvt-foundation.md) 準備。MCP 的 read-only 邊界與 CLI 可寫入 preset 的能力不同，不要混用授權。
 
 ## 不會做什麼
 
@@ -148,8 +148,8 @@ Live tool 是 point-in-time snapshot；要觀察後續資料，客戶端必須�
 
 ## English
 
-v1.8 uses a Rust localhost read-only Streamable HTTP /mcp endpoint with 27 registered tools. Use calculate_tuning_workflow for desktop-equivalent recommendations and solve workflow for the Rust CLI. Legacy quick solvers are separate compatibility contracts. Qualified evidence is required; CVT qualification does not produce applicable gearing. The v1.8 assets do not include a standalone CLI download.
+v1.8.4 uses a Rust localhost read-only Streamable HTTP /mcp endpoint with 27 registered tools. Use calculate_tuning_workflow for desktop-equivalent recommendations and solve workflow for the Rust CLI. Legacy quick solvers are separate compatibility contracts. Qualified evidence is required; CVT qualification does not produce applicable gearing. The v1.8.4 assets do not include a standalone CLI download.
 
 ## 日本語
 
-v1.8 の MCP は Rust の localhost read-only Streamable HTTP /mcp です。正式調整には calculate_tuning_workflow、CLI には solve workflow を使用します。旧 solver は別の互換契約で、CVT の資格判定は適用可能なギア推奨を意味しません。v1.8 に独立 CLI ダウンロードはありません。
+v1.8.4 の MCP は Rust の localhost read-only Streamable HTTP /mcp です。正式調整には calculate_tuning_workflow、CLI には solve workflow を使用します。旧 solver は別の互換契約で、CVT の資格判定は適用可能なギア推奨を意味しません。v1.8.4 に独立 CLI ダウンロードはありません。

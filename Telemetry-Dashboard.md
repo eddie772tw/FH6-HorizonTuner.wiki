@@ -14,7 +14,7 @@ Live Dashboard 會依目前資料提供以下資訊：
 - 四輪懸吊行程與車身動態。
 - 依可用資料顯示的動態診斷與警告。
 
-v1.8 Live 工作區提供五個可展開的卡片：Driver Inputs & Engine、Live Telemetry Traces、Vehicle Dynamics Overview、Tire Grip & Status、Suspension Travel。HUD 卡片的尺度／位置／透明度設定屬於 HUD 工作區，不是此 Dashboard 的任意拖曳配置。Telemetry 的即時資料和 HUD Overlay 使用同一個 backend telemetry snapshot，不會各自建立第二個 UDP listener。
+v1.8.4 Live 工作區提供五個可展開的卡片：Driver Inputs & Engine、Live Telemetry Traces、Vehicle Dynamics Overview、Tire Grip & Status、Suspension Travel。HUD 卡片的尺度／位置／透明度設定屬於 HUD 工作區，不是此 Dashboard 的任意拖曳配置。Telemetry 的即時資料和 HUD Overlay 使用同一個 backend telemetry snapshot，不會各自建立第二個 UDP listener。
 
 ## 如何確認資料正常
 

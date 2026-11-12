@@ -1,12 +1,12 @@
 # HUD Overlay：賽車儀表覆蓋層
 
-HUD Overlay 是獨立於主 Dashboard 的透明賽車儀表視窗。它使用遊戲 Data Out 遙測，不需要注入遊戲或讀取遊戲記憶體；Full 與 Lite 桌面版都能使用 HUD。本文以已發布的 [v1.8](https://github.com/eddie772tw/FH6-HorizonTuner/releases/tag/v1.8) 為準；網頁控制介面可以管理設定，但啟動透明視窗、click-through 與螢幕選擇需要原生 HUD host。
+HUD Overlay 是獨立於主 Dashboard 的透明賽車儀表視窗。它使用遊戲 Data Out 遙測，不需要注入遊戲或讀取遊戲記憶體；Full 與 Lite 桌面版都能使用 HUD。本文以原始碼 Tag [v1.8.4](https://github.com/eddie772tw/FH6-HorizonTuner/tree/v1.8.4) 為準；網頁控制介面可以管理設定，但啟動透明視窗、click-through 與螢幕選擇需要原生 HUD host。
 
 ## HUD 專區導覽
 
 這一頁是使用者總覽；若要維護或開發 HUD，請依下列分工閱讀：
 
-- [[HUD 樣式參考|HUD-Style-Reference]]：逐一說明 18 個內建 package（含 3 個預設隱藏的 WIP 樣式）的畫面功能、渲染實作、適用情境與額外設定。
+- [[HUD 樣式參考|HUD-Style-Reference]]：逐一說明 32 個主儀表 package（含 3 個預設隱藏的 WIP 樣式）的畫面功能、渲染實作、適用情境與額外設定。
 - [[HUD 開發指引|HUD-Overlay-Development]]：從建立 package、註冊 `HUDCore`、接線、測試到發布的開發流程。
 - [[HUD Shared Core|HUD-Shared-Core]]：UDP/WebSocket、canonical telemetry、frame pacing、BroadcastChannel、iframe message 與生命週期。
 - [[HUD Telemetry Cards|HUD-Telemetry-Cards]]：共用 G-Force、四角輪胎/懸吊、踏板、動力/扭力與 Compass 卡片的資料和版面契約。
@@ -15,14 +15,14 @@ HUD Overlay 是獨立於主 Dashboard 的透明賽車儀表視窗。它使用遊
 
 1. 先依 [[Get Started|Getting-Started]] 完成 Data Out 與 telemetry 連線。
 2. 開啟 `HUD Overlay` 分頁。
-3. 在啟動設定區選擇 HUD style，確認主儀表顯示開關已開啟。
-4. 調整 HUD scale、glow、custom color 與要顯示的元素。
+3. 在「主儀表」分頁選擇 HUD style，確認主儀表顯示開關已開啟。
+4. 依分頁設定主儀表縮放、遙測卡片、配色、音響與輔助儀表。
 5. 按下啟動/Launch Overlay。
-6. 選擇目標螢幕，透過縮放與版面設定調整位置；遊戲執行期間不要關閉 backend。
+6. 在「一般」選擇目標螢幕，再於對應分頁調整元素位置；遊戲執行期間不要關閉 backend。
 
 ## 目前內建樣式
 
-v1.8 原始碼包含 18 個內建 package：
+v1.8.4 原始碼包含 32 個主儀表 package：
 
 | Style ID | 風格/重點 |
 | --- | --- |
@@ -44,18 +44,29 @@ v1.8 原始碼包含 18 個內建 package：
 | `simple` | 簡潔圓形儀表，中央顯示速度與檔位 |
 | `stack_st8100` | ST8100-inspired 類比轉速、點陣 LCD、三組可設定警示 |
 | `vfd` | Retro VFD 風格，支援音訊 visualizer 與媒體資訊 |
+| `nfsu2` | NFS Underground 2 多盤面與雙指針 |
+| `supra_trd`、`soarer_z20`、`chaser_jzx100`、`altezza_trd` | Toyota 經典儀表系列 |
+| `autometer_sportcom`、`greddy_trust`、`blitz_racing_meter`、`defi_advance`、`datsun_z_classic`、`datsun_z_modern` | 六款獨立轉速表 |
+| `mclaren_720s`、`bmw_idrive7`、`ford_gt` | v1.8.2 起提供的車款儀表 |
 
-選單由 `/api/hud/styles` 動態掃描。`cyberpunk_hud`、`fh5_arc`、`motec_gt3` 預設隱藏，可在進階設定開啟 `Show WIP Gauges`；目前已選中的 WIP 仍會保留在選單。package 數量不等於預設可見數量，一般自訂樣式不需要修改 launcher 清單。
+
+選單由 `/api/hud/styles` 動態掃描。`cyberpunk_hud`、`fh5_arc`、`motec_gt3` 預設隱藏，可在主儀表分頁開啟 `Show WIP Gauges`；目前已選中的 WIP 仍會保留在選單。`audio_head` 與 `auxiliary_gauges` 是獨立元素，不在主儀表選單；`gamepad_overlay` 已改為手把遙測卡片。`minimap_overlay`、`touge_pacenotes`、`telemetry_cards`、`speed_effects` 仍延後公開，即使開啟 WIP 也不列出。package 數量不等於預設可見數量，一般自訂樣式不需要修改 launcher 清單。
 
 ## 可調整的範圍
 
-v1.8 控制頁分成啟動設定、版面設定與可展開的進階設定：
+v1.8.4 使用五個分頁，共用工具列負責啟閉與同步狀態：
 
-- 啟動設定：啟動／關閉、樣式、重新整理、螢幕、整體縮放與單位。
-- 版面設定：元件開關、G-Force 對齊與位移、四角卡片、Compass、踏板及動力圖表的位置與尺度。
-- 進階設定：色彩、glow、motion、WIP 顯示、樣式專屬設定、音訊來源與效能選項。
+- 主儀表：樣式、顯示、縮放、光暈、動態效果及樣式專屬設定。
+- 遙測卡片：輪胎／懸吊、G 力、動力／踏板、Compass 與 Xbox／DualSense 手把卡片。
+- 一般：螢幕、單位、共用配色、音源、重載與效能設定。
+- 音響系統：九款主機、獨立縮放、四邊對齊與 X／Y 位移，可與主儀表並存。
+- 輔助儀表：AEM、GReddy、Blitz、Defi、Speedhut 複選、橫直換排及共用數值來源。
 
-實際選項會依目前 HUD 與版本而不同；若看不到某個控制項，先確認該 style 是否支援該元素。
+關閉元素後仍可預先設定。切換分頁保留草稿、捲動與展開狀態；音響縮放獨立於主儀表，輔助儀表沿用共用 HUD scale。來源中的油壓估計與平均胎溫替代值，不是真實引擎感測資料。
+
+R34 MFD 使用獨立的 `r34ShowMfd` 開關，可單獨顯示；不再由 `showCenterInfo` 控制。程式重啟會依原生視窗可見狀態校正保存值，避免誤判 HUD 仍在執行。
+
+完整操作與圖集：[設定工作區](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/frontend/hud-settings-workspace.md) · [音響](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/hud/audio-head.md) · [輔助儀表](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/hud/auxiliary-gauges.md)。
 
 ## 共用 telemetry 元素
 
@@ -68,7 +79,7 @@ HUD 可以使用共用中央 telemetry cluster：
 - 馬力/扭力圖。
 - Tape Compass 航向帶。
 
-v1.8 的共用卡片使用 Compass；舊版 Live Map、背景地圖與 POI 設定不再屬於目前 HUD 卡片契約。
+v1.8.4 的共用卡片使用 Compass；舊版 Live Map、背景地圖與 POI 設定不再屬於目前 HUD 卡片契約。
 
 這些元素由共用資料通道提供，HUD 不應自行重新解釋單位、檔位或紅線語意。
 
@@ -100,7 +111,7 @@ hud_overlay/
 
 以下名稱是保留的 helper directory，不會被列為可選 HUD package：`shared`、`assets`、`telemetry`、`common`、`fonts`、`css`、`js`。
 
-自訂 HUD 的完整開發契約可先看 [[HUD 開發指引|HUD-Overlay-Development]]；需要逐行對照實作時，再看 Repository 的 [`hud_overlay/HUD_DEVELOPMENT_GUIDE.md`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/hud_overlay/HUD_DEVELOPMENT_GUIDE.md) 與 [自訂 HUD 部署指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8/docs/guides/portable-custom-hud.md)。
+自訂 HUD 的完整開發契約可先看 [[HUD 開發指引|HUD-Overlay-Development]]；需要逐行對照實作時，再看 Repository 的 [`hud_overlay/HUD_DEVELOPMENT_GUIDE.md`](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/hud_overlay/HUD_DEVELOPMENT_GUIDE.md) 與 [自訂 HUD 部署指南](https://github.com/eddie772tw/FH6-HorizonTuner/blob/v1.8.4/docs/guides/portable-custom-hud.md)。
 
 ## 畫面卡頓的處理
 
@@ -112,8 +123,8 @@ hud_overlay/
 
 ## English
 
-v1.8 includes 18 built-in HUD packages; `cyberpunk_hud`, `fh5_arc`, and `motec_gt3` are WIP and hidden by default. Enable Show WIP Gauges to list them. Shared cards now include a tape compass instead of Live Map. Desktop Full/Lite builds provide the native transparent window; web controls alone cannot launch it. Custom `hud_overlay/<name>/index.html` packages beside the executable remain supported.
+v1.8.4 includes 32 main-gauge styles, five settings tabs, nine independent audio heads and five auxiliary gauge faces; `cyberpunk_hud`, `fh5_arc`, and `motec_gt3` are WIP and hidden by default. Enable Show WIP Gauges to list them. Shared cards now include a tape compass instead of Live Map. Desktop Full/Lite builds provide the native transparent window; web controls alone cannot launch it. Custom `hud_overlay/<name>/index.html` packages beside the executable remain supported.
 
 ## 日本語
 
-v1.8 には 18 個の内蔵 HUD package があり、`cyberpunk_hud`、`fh5_arc`、`motec_gt3` は WIP として通常は非表示です。Show WIP Gauges で表示できます。共通カードは Live Map ではなく帯状 Compass を使用します。透明ウィンドウには Full/Lite デスクトップ版の native host が必要です。EXE の隣に置くカスタム HUD package も引き続き利用できます。
+v1.8.4 には 32 個のメイン HUD package があり、`cyberpunk_hud`、`fh5_arc`、`motec_gt3` は WIP として通常は非表示です。Show WIP Gauges で表示できます。共通カードは Live Map ではなく帯状 Compass を使用します。透明ウィンドウには Full/Lite デスクトップ版の native host が必要です。EXE の隣に置くカスタム HUD package も引き続き利用できます。
